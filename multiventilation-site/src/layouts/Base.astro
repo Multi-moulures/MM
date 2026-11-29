@@ -10,6 +10,7 @@ import '@fontsource/roboto-condensed/500.css';
 import '@fontsource/roboto-condensed/700.css';
 import '../styles/global.css';
 import { site } from '../data/site';
+import CookieConsent from '../components/CookieConsent.astro';
 import { langOf, altPath, routes, t } from '../i18n';
 interface Props { title: string; description: string; schema?: object[]; noindex?: boolean; image?: string }
 const { title, description, schema = [], noindex = false, image = '/img/og-multi-ventilation.jpg' } = Astro.props;
@@ -49,6 +50,16 @@ const org = { '@context': 'https://schema.org', '@type': 'Organization', '@id': 
   <meta property="og:image" content={site.url + image} />
   <meta name="twitter:card" content="summary_large_image" />
   <meta property="og:site_name" content="Multi-Ventilation" />
+  <!-- Google Analytics 4 avec Consent Mode v2 : tout est refusé par défaut, accordé seulement après « Accepter ». -->
+  <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-JRX1TJDV9V"></script>
+  <script is:inline>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+    try { if (localStorage.getItem('mv-consent') === 'granted') gtag('consent', 'update', { analytics_storage: 'granted' }); } catch (e) {}
+    gtag('js', new Date());
+    gtag('config', 'G-JRX1TJDV9V');
+  </script>
   <script type="application/ld+json" set:html={JSON.stringify([org, web, ...schema])} />
 </head>
 <body>
@@ -93,11 +104,13 @@ const org = { '@context': 'https://schema.org', '@type': 'Organization', '@id': 
           <a href={site.parent}>{tx.parentLink}</a>
           <a href={routes.warranty[lang]}>{tx.warranty}</a>
           <a href={routes.privacy[lang]}>{tx.privacy}</a>
+          <a href="#" data-consent-open>{lang === 'fr' ? 'Gérer les témoins' : 'Manage cookies'}</a>
         </p>
       </div>
     </div>
     <div class="wrap legal">© {new Date().getFullYear()} {tx.legal} {tx.rights}</div>
   </footer>
+  <CookieConsent lang={lang} />
 </body>
 </html>
 <style>

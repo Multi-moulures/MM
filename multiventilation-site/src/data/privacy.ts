@@ -1,6 +1,6 @@
 // Politique de confidentialité (Loi 25). Ébauche à faire valider par Laurie avant la mise en ligne.
 // Les éléments entre [crochets] sont à confirmer.
-export const privacyUpdated = { fr: '6 novembre 2026', en: 'November 6, 2026' };
+export const privacyUpdated = { fr: '29 novembre 2026', en: 'November 29, 2026' };
 export type Section = { h: string; p: string[]; todo?: string };
 
 export function privacy(lang: 'fr' | 'en', brand: 'mm' | 'mv'): Section[] {
@@ -26,14 +26,19 @@ export function privacy(lang: 'fr' | 'en', brand: 'mm' | 'mv'): Section[] {
     { h: 'Votre consentement', p: [
       'En nous envoyant un formulaire, vous consentez à l’utilisation de vos renseignements aux fins décrites ci-dessus. Vous pouvez retirer votre consentement en tout temps en écrivant au responsable ; nous cesserons alors de les utiliser, sauf si la loi nous oblige à les conserver.',
     ] },
-    { h: 'Témoins et technologies du site', p: [
+    { h: 'Témoins et technologies du site', p: mv ? [
+      'Le site multiventilation.ca utilise Google Analytics 4, un outil de mesure de la fréquentation fourni par Google LLC, pour savoir quelles pages sont consultées, combien de temps et à partir de quel type d’appareil, afin d’améliorer le site. Nous n’utilisons aucun témoin (cookie) publicitaire et nous ne faisons ni ciblage ni profilage publicitaire.',
+      'Les témoins de Google Analytics sont désactivés par défaut. Ils ne sont déposés que si vous cliquez sur « Accepter » dans le bandeau de témoins. Si vous refusez, ou tant que vous n’avez pas fait de choix, aucun témoin de mesure n’est déposé ; Google peut tout de même recevoir des signaux techniques sans témoin (par exemple, le chargement d’une page), qui ne servent pas à vous identifier.',
+      'Les renseignements recueillis sont un identifiant aléatoire attribué à votre navigateur, les pages consultées, la date et la durée de la visite, le type d’appareil et de navigateur, la langue et la région approximative. Google Analytics 4 n’enregistre pas votre adresse IP. Ces données sont conservées 14 mois, puis supprimées.',
+      'Vous pouvez changer d’avis en tout temps avec le lien « Gérer les témoins » au bas de chaque page, ou en effaçant les témoins de votre navigateur.',
+    ] : [
       'Nos sites n’utilisent aucun témoin (cookie) publicitaire ni aucune technologie qui permet de vous identifier, de vous localiser ou d’établir votre profil.',
       'Nous mesurons la fréquentation de façon anonyme, sans témoin, pour savoir quelles pages sont utiles. Ces statistiques ne permettent pas de vous identifier.',
-    ], todo: 'À confirmer au moment d’ajouter un outil de statistiques (recommandé : Cloudflare Web Analytics, sans témoin). Si un outil avec témoins est ajouté, il devra être désactivé par défaut.' },
+    ] },
     { h: 'Qui a accès à vos renseignements', p: [
       'Seuls les employés de Multi-Moulures qui en ont besoin pour traiter votre demande ou votre commande y ont accès.',
       (mv ? 'Si vous êtes couvreur dans une région desservie par un revendeur, et seulement avec votre accord, nous lui transmettons vos coordonnées et votre demande pour qu’il vous serve. ' : '') + 'Nous faisons aussi appel à des fournisseurs de services pour héberger nos sites, recevoir les formulaires et gérer nos courriels. Ils n’utilisent vos renseignements que pour nous rendre ce service, selon une entente écrite qui les oblige à les protéger.',
-      'Certains de ces fournisseurs conservent les données à l’extérieur du Québec, notamment aux États-Unis (hébergement Cloudflare). Avant de confier des renseignements à l’extérieur du Québec, nous évaluons que la protection offerte est adéquate, comme l’exige la loi.',
+      (mv ? 'Si vous acceptez les témoins de mesure, les données de fréquentation sont traitées par Google LLC (Google Analytics). ' : '') + 'Certains de ces fournisseurs conservent les données à l’extérieur du Québec, notamment aux États-Unis (hébergement Cloudflare' + (mv ? ', Google Analytics' : '') + '). Avant de confier des renseignements à l’extérieur du Québec, nous évaluons que la protection offerte est adéquate, comme l’exige la loi.',
     ], todo: 'À confirmer : le service de formulaires retenu et son lieu d’hébergement, et la réalisation de l’évaluation des facteurs relatifs à la vie privée (EFVP) pour Cloudflare et ce service.' },
     { h: 'Combien de temps nous les conservons', p: [
       'Demandes de prix sans suite : 3 ans après le dernier contact. Dossiers clients : pendant la relation d’affaires, puis 6 ans pour respecter nos obligations fiscales. Ensuite, les renseignements sont détruits de façon sécuritaire ou anonymisés.',
@@ -79,14 +84,19 @@ export function privacy(lang: 'fr' | 'en', brand: 'mm' | 'mv'): Section[] {
     { h: 'Your consent', p: [
       'By sending us a form, you consent to the use of your information for the purposes above. You may withdraw your consent at any time by writing to the person in charge; we will then stop using it, unless the law requires us to keep it.',
     ] },
-    { h: 'Cookies and website technologies', p: [
+    { h: 'Cookies and website technologies', p: mv ? [
+      'multiventilation.ca uses Google Analytics 4, a traffic measurement tool provided by Google LLC, to learn which pages are viewed, for how long and from what type of device, so we can improve the site. We use no advertising cookies and do no ad targeting or profiling.',
+      'Google Analytics cookies are off by default. They are set only if you click "Accept" in the cookie banner. If you decline, or until you make a choice, no measurement cookie is set; Google may still receive cookieless technical signals (for example, a page load) that are not used to identify you.',
+      'The information collected is a random identifier assigned to your browser, the pages viewed, the date and length of the visit, the device and browser type, the language and the approximate region. Google Analytics 4 does not store your IP address. This data is kept for 14 months, then deleted.',
+      'You can change your mind at any time with the "Manage cookies" link at the bottom of every page, or by clearing your browser cookies.',
+    ] : [
       'Our websites use no advertising cookies and no technology that can identify you, locate you or build a profile of you.',
       'We measure traffic anonymously, without cookies, to learn which pages are useful. These statistics cannot identify you.',
     ] },
     { h: 'Who has access to your information', p: [
       'Only Multi-Moulures employees who need it to handle your request or order have access.',
       (mv ? 'If you are a roofer in a region served by a reseller, and only with your agreement, we send them your contact details and request so they can serve you. ' : '') + 'We also use service providers to host our websites, receive forms and manage our email. They use your information only to provide that service, under a written agreement that requires them to protect it.',
-      'Some of these providers store data outside Quebec, including in the United States (Cloudflare hosting). Before entrusting information outside Quebec, we assess that it will receive adequate protection, as the law requires.',
+      (mv ? 'If you accept measurement cookies, traffic data is processed by Google LLC (Google Analytics). ' : '') + 'Some of these providers store data outside Quebec, including in the United States (Cloudflare hosting' + (mv ? ', Google Analytics' : '') + '). Before entrusting information outside Quebec, we assess that it will receive adequate protection, as the law requires.',
     ] },
     { h: 'How long we keep it', p: [
       'Quote requests that do not lead to an order: 3 years after the last contact. Customer files: for the business relationship, then 6 years to meet our tax obligations. After that, information is securely destroyed or anonymized.',
