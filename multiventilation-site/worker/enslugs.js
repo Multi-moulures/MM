@@ -1,5 +1,6 @@
 // Généré à partir de src/i18n.ts
 export const enSlugs = {
+ "couleurs": "colours",
  "airm300-base-ajustable": "airm300-adjustable-base",
  "airm300-base-pignon": "airm300-ridge-base",
  "airm300-base-plate": "airm300-flat-roof-base",
@@ -8,6 +9,7 @@ export const enSlugs = {
  "airm100-base-feine": "airm100-curb-base",
  "ventilateur-2422": "2422-low-profile-roof-vent",
  "faitiere-ventilee": "vented-ridge-cap",
+ "chapeau-chinois": "rain-cap",
  "dome-480": "dome-480",
  "col-de-cygne": "gooseneck-vent",
  "louvre": "wall-louvre",

@@ -5,7 +5,7 @@ import { routes, type Lang } from '../i18n';
 import colours from '../data/couleurs.json';
 const { lang } = Astro.props as { lang: Lang };
 const fr = lang === 'fr';
-const steel = (colours as { brand: string; kind: string; series: { series: string; colors: string[] }[]; note?: string }[])
+const steel = (colours as { brand: string; kind: string; series: { series: string; colors: string[]; hex: string[] }[]; note?: string }[])
   .filter((c) => c.kind === 'steel')
   .map((b) => ({ ...b, count: b.series.reduce((n, s) => n + s.colors.length, 0) }));
 const total = steel.reduce((n, b) => n + b.count, 0);
@@ -35,7 +35,7 @@ const T = fr ? {
   note: 'Names and palettes belong to their respective manufacturers and are cited only for colour matching. Ask for a sample before ordering.',
 };
 ---
-<Inner title={T.title} description={T.desc} kicker={T.kicker} h1={T.h1} lead={T.lead}>
+<Inner title={T.title} description={T.desc} kicker={T.kicker} h1={T.h1} lead={T.lead} crumbs={[[fr ? 'Produits' : 'Products', routes.products[lang]]]}>
   <div class="stats">
     <div><span>{total}</span>{T.s1}</div>
     <div><span>{steel.length}</span>{T.s2}</div>
@@ -44,10 +44,14 @@ const T = fr ? {
   <h2>{T.palH}</h2>
   <p>{T.palP}</p>
   <div class="brands">
-    {steel.map((b) => (
-      <details>
-        <summary><h3>{b.brand}</h3><span class="cnt">{b.count} {T.cnt}</span></summary>
-        {b.series.map((s) => <div class="ser"><p class="caps">{s.series}</p><ul class="chips">{s.colors.map((c) => <li>{c}</li>)}</ul></div>)}
+    {steel.map((b, i) => (
+      <details open={i === 0}>
+        <summary>
+          <h3>{b.brand}</h3>
+          <span class="strip" aria-hidden="true">{b.series.flatMap((s) => s.hex).slice(0, 14).map((h) => <i style={`background:${h}`}></i>)}</span>
+          <span class="cnt">{b.count} {T.cnt}</span>
+        </summary>
+        {b.series.map((s) => <div class="ser"><p class="caps">{s.series}</p><ul class="sw">{s.colors.map((c, k) => <li><span class="tile" style={`background:${s.hex[k]}`}></span>{c}</li>)}</ul></div>)}
       </details>
     ))}
   </div>
@@ -69,8 +73,12 @@ const T = fr ? {
   summary h3{margin:0;font-size:19px}
   .cnt{font-weight:500;color:var(--mm-graphite);font-size:15px}
   .ser{margin-top:12px}
-  .chips{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px}
-  .chips li{background:var(--mm-mist);padding:4px 10px;font-size:14px}
+  .strip{display:flex;flex:1;justify-content:flex-end;gap:2px;margin-left:auto}
+  .strip i{width:14px;height:22px;border:1px solid rgba(0,0,0,.08)}
+  @media (max-width:700px){.strip{display:none}}
+  .sw{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:14px 12px}
+  .sw li{font-size:14px;line-height:1.25}
+  .tile{display:block;aspect-ratio:2/1;border:1px solid rgba(0,0,0,.12);margin-bottom:6px}
   .how{margin-top:48px}
   .how h2{font-size:22px}
   .ticks{padding-left:20px;display:grid;gap:6px}

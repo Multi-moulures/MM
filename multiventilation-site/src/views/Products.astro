@@ -5,6 +5,9 @@ import CatalogueDownload from '../components/CatalogueDownload.astro';
 import { site } from '../data/site';
 import { getCategories, getProducts, productUrl, routes, type Lang } from '../i18n';
 import { apps, appsOf } from '../data/seo';
+import colours from '../data/couleurs.json';
+const palettes = (colours as { brand: string; kind: string; series: { colors: string[]; hex: string[] }[] }[]).filter((b) => b.kind === 'steel').map((b) => ({ brand: b.brand, hex: b.series.flatMap((s) => s.hex), count: b.series.reduce((n, s) => n + s.colors.length, 0) }));
+const totalColours = palettes.reduce((n, b) => n + b.count, 0);
 const { lang } = Astro.props as { lang: Lang };
 const fr = lang === 'fr';
 const products = getProducts(lang), categories = getCategories(lang);
@@ -32,5 +35,18 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: f
       <div class="grid g4">{products.filter((p) => p.cat === c.id).map((p) => <Card p={p} lang={lang} />)}</div>
     </section>
   ))}
+  <section id="couleurs" class="cat colours">
+    <h2>{fr ? 'Couleurs' : 'Colours'}</h2>
+    <p>{fr ? `Chaque produit est plié dans l’acier prépeint de votre toiture : ${totalColours} couleurs de ${palettes.length} fabricants, ou assorties à partir d’un échantillon.` : `Every product is formed from the prepainted steel of your roof: ${totalColours} colours from ${palettes.length} manufacturers, or matched from a sample.`}</p>
+    <div class="pal">
+      {palettes.map((b) => (
+        <a class="palc" href={routes.colours[lang]}>
+          <span class="pstrip" aria-hidden="true">{b.hex.slice(0, 16).map((h) => <i style={`background:${h}`}></i>)}</span>
+          <strong>{b.brand}</strong><span>{b.count} {fr ? 'couleurs' : 'colours'}</span>
+        </a>
+      ))}
+    </div>
+    <p><a href={routes.colours[lang]}>{fr ? 'Voir toutes les couleurs' : 'See all colours'} →</a></p>
+  </section>
 </Inner>
-<style>.finder{margin-bottom:48px}.apps{display:grid;gap:16px}@media (min-width:800px){.apps{grid-template-columns:repeat(3,1fr)}}@media (min-width:1150px){.apps{grid-template-columns:repeat(5,1fr)}}.app{border:1px solid var(--mm-rule);border-top:4px solid var(--mm-copper);padding:18px;scroll-margin-top:110px}.app h3{margin-bottom:4px}.app p{font-size:14px;color:var(--mm-graphite)}.app ul{padding-left:18px;margin:0;display:grid;gap:4px;font-size:15px}.cat{margin-bottom:56px;scroll-margin-top:96px}.cat>p{color:var(--mm-graphite)}.ranges{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 20px}.ranges span{font-weight:600;color:var(--mm-ink,inherit);margin-right:4px}.ranges a{border:1px solid var(--mm-navy);padding:6px 14px;text-decoration:none;font-weight:600}</style>
+<style>.finder{margin-bottom:48px}.apps{display:grid;gap:16px}@media (min-width:800px){.apps{grid-template-columns:repeat(3,1fr)}}@media (min-width:1150px){.apps{grid-template-columns:repeat(5,1fr)}}.app{border:1px solid var(--mm-rule);border-top:4px solid var(--mm-copper);padding:18px;scroll-margin-top:110px}.app h3{margin-bottom:4px}.app p{font-size:14px;color:var(--mm-graphite)}.app ul{padding-left:18px;margin:0;display:grid;gap:4px;font-size:15px}.cat{margin-bottom:56px;scroll-margin-top:96px}.cat>p{color:var(--mm-graphite)}.ranges{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 20px}.ranges span{font-weight:600;color:var(--mm-ink,inherit);margin-right:4px}.ranges a{border:1px solid var(--mm-navy);padding:6px 14px;text-decoration:none;font-weight:600}.pal{display:grid;gap:12px;margin:8px 0 20px}@media (min-width:800px){.pal{grid-template-columns:repeat(5,1fr)}}.palc{border:1px solid var(--mm-rule);padding:12px;text-decoration:none;color:inherit;display:grid;gap:2px}.palc:hover{border-color:var(--mm-navy)}.palc strong{color:var(--mm-navy)}.palc span:last-child{font-size:14px;color:var(--mm-graphite)}.pstrip{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;margin-bottom:8px}.pstrip i{aspect-ratio:1;border:1px solid rgba(0,0,0,.08)}</style>

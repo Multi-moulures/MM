@@ -56,6 +56,9 @@ export default {
       if (request.method !== 'POST') return json({ error: 'Méthode non permise' }, 405);
       return lead(request, env);
     }
+    // La page Couleurs est maintenant une sous-section des Produits
+    if (url.pathname === '/couleurs/' || url.pathname === '/couleurs') return Response.redirect(`${url.origin}/produits/couleurs/${url.search}`, 301);
+    if (url.pathname === '/en/colours/' || url.pathname === '/en/colours') return Response.redirect(`${url.origin}/en/products/colours/${url.search}`, 301);
     // Anciennes adresses anglaises (slug français) vers les nouvelles adresses anglaises
     const m = url.pathname.match(/^\/en\/products\/([^/]+)\/?$/);
     if (m && enSlugs[m[1]] && enSlugs[m[1]] !== m[1]) return Response.redirect(`${url.origin}/en/products/${enSlugs[m[1]]}/${url.search}`, 301);

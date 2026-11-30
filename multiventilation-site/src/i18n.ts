@@ -14,14 +14,14 @@ export const routes = {
   faq: { fr: '/faq/', en: '/en/faq/' },
   warranty: { fr: '/garantie/', en: '/en/warranty/' },
   privacy: { fr: '/politique-de-confidentialite/', en: '/en/privacy-policy/' },
-  colours: { fr: '/couleurs/', en: '/en/colours/' },
+  colours: { fr: '/produits/couleurs/', en: '/en/products/colours/' },
   about: { fr: '/a-propos/', en: '/en/about/' },
   thanks: { fr: '/merci/', en: '/en/thank-you/' },
 };
 // Adresses anglaises des fiches (les anciennes adresses en français sont redirigées en 301 par le worker).
 export const enSlugs: Record<string, string> = {
-  'airm300-base-ajustable': 'airm300-adjustable-base', 'airm300-base-pignon': 'airm300-ridge-base', 'airm300-base-plate': 'airm300-flat-roof-base', 'airm300-base-feine': 'airm300-curb-base',
-  'airm100-base-ajustable': 'airm100-adjustable-base', 'airm100-base-feine': 'airm100-curb-base', 'ventilateur-2422': '2422-low-profile-roof-vent', 'faitiere-ventilee': 'vented-ridge-cap',
+  couleurs: 'colours', 'airm300-base-ajustable': 'airm300-adjustable-base', 'airm300-base-pignon': 'airm300-ridge-base', 'airm300-base-plate': 'airm300-flat-roof-base', 'airm300-base-feine': 'airm300-curb-base',
+  'airm100-base-ajustable': 'airm100-adjustable-base', 'airm100-base-feine': 'airm100-curb-base', 'ventilateur-2422': '2422-low-profile-roof-vent', 'faitiere-ventilee': 'vented-ridge-cap', 'chapeau-chinois': 'rain-cap',
   'dome-480': 'dome-480', 'col-de-cygne': 'gooseneck-vent', 'louvre': 'wall-louvre', 'vr-rectangulaire': 'rectangular-louvered-roof-vent', 'vr-triangulaire': 'triangular-louvered-roof-vent',
   'sortie-murale-commerciale': 'commercial-wall-vent', 'persiennes-architecturales': 'architectural-louvres', 'boite-a-clapets-multiples': 'multi-port-roof-exhaust-box',
   'cmm-4': 'cmm-4-roof-exhaust-cap', 'sortie-murale-de-ventilation': 'wall-vent', 'soffite-ventilation-cachee': 'hidden-vent-steel-soffit', 'soffite-mural-anti-rafale': 'wind-resistant-wall-soffit',
@@ -61,7 +61,7 @@ export const getFaq = (lang: Lang) => [...(lang === 'fr' ? faqFr : faqEn), ...fa
 
 export const t = {
   fr: {
-    nav: [[routes.products.fr, 'Produits'], [routes.colours.fr, 'Couleurs'], [routes.resellers.fr, 'Revendeurs'], [routes.about.fr, 'À propos'], [routes.faq.fr, 'FAQ']],
+    nav: [[routes.products.fr, 'Produits'], [routes.resellers.fr, 'Revendeurs'], [routes.about.fr, 'À propos'], [routes.faq.fr, 'FAQ']],
     quote: 'Demander un prix', switchLabel: 'EN', switchName: 'English', home: 'Accueil',
     slogan: ['Sur mesure.', 'En 5 jours.'],
     about: 'Ventilation de toiture sur mesure, fabriquée au Québec en acier galvanisé prépeint canadien. Une division de', aboutEnd: ', fabricant depuis plus de 35 ans.',
@@ -69,7 +69,7 @@ export const t = {
     rights: 'Tous droits réservés.', legal: 'Multi-Ventilation, une division de Multi-Moulures inc.', province: '(Québec)',
   },
   en: {
-    nav: [[routes.products.en, 'Products'], [routes.colours.en, 'Colours'], [routes.resellers.en, 'Resellers'], [routes.about.en, 'About'], [routes.faq.en, 'FAQ']],
+    nav: [[routes.products.en, 'Products'], [routes.resellers.en, 'Resellers'], [routes.about.en, 'About'], [routes.faq.en, 'FAQ']],
     quote: 'Get a quote', switchLabel: 'FR', switchName: 'Français', home: 'Home',
     slogan: ['Custom.', 'In 5 days.'],
     about: 'Custom roof ventilation, made in Quebec from Canadian prepainted galvanized steel. A division of', aboutEnd: ', a manufacturer for over 35 years.',
