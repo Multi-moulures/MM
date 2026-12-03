@@ -36,6 +36,7 @@ const c = fr ? {
       <p class="caps">{c.kicker}</p>
       <h1>{c.h1a}<em>{c.h1em}</em>{c.h1b}</h1>
       <p class="lead">{c.lead}</p>
+      <p class="catbtn"><a class="btn copper" href="/docs/catalogue-multi-ventilation.pdf" download="Catalogue-Multi-Ventilation-2026-11-30.pdf">{lang === 'fr' ? 'Télécharger le catalogue (PDF)' : 'Download the catalogue (PDF, French)'}</a></p>
     </div>
     <div class="strip">{strip.map((s) => <img src={`/img/${s}.webp`} alt="" />)}</div>
   </section>
@@ -64,6 +65,8 @@ const c = fr ? {
   .hero{background:radial-gradient(ellipse at 70% 0%,var(--mm-navy) 0%,var(--mm-navy-ink) 70%);color:#fff;padding-top:clamp(56px,8vw,104px);overflow:hidden}
   .hin{text-align:center;display:grid;justify-items:center}
   .hero .caps{color:var(--mm-copper)}
+  .catbtn{margin:8px 0 0;text-align:center}
+  .catbtn .btn{background:var(--mm-copper);border-color:var(--mm-copper);color:#fff}
   .hero h1{color:#fff;font-size:clamp(38px,5.6vw,72px);line-height:1.05;max-width:18ch;margin:14px 0 20px}
   .hero h1 em{color:var(--mm-sky)}
   .hero .lead{color:#dbe4ee;max-width:46ch;text-align:center}

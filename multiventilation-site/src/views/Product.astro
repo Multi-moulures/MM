@@ -1,6 +1,7 @@
 ---
 import { realisations } from '../data/realisations';
 import sizes from '../data/imgsizes.json';
+import { ficheOf } from '../data/fiches';
 import Inner from '../components/Inner.astro';
 import Card from '../components/Card.astro';
 import { site } from '../data/site';
@@ -28,18 +29,20 @@ const L = fr
       lab: 'Testé selon la norme CAN3-A93-M82 (R2003) par UL Canada, laboratoire accrédité ISO/IEC 17025. Il s’agit d’essais de performance selon la norme, et non d’une certification de produit.', same: 'Dans la même catégorie', mat: 'Acier galvanisé G90 prépeint',
       appsH: 'Applications', colH: 'Couleurs offertes', col: 'Fabriqué dans l’acier prépeint des palettes d’Ideal Roofing, Vicwest, MAC, Agway Metals et Color Steels, ou assorti à partir d’un échantillon.', colL: 'Voir les couleurs en inventaire', colQ: 'Demander votre couleur',
       instH: 'Installation', inst: ['Installation par un couvreur ou un entrepreneur professionnel, selon les règles de l’art. C’est une condition de la garantie.', 'L’étanchéité autour du produit (solins, membranes, scellants) relève de l’installateur.'], instPitch: 'Pentes compatibles :', instGuide: 'Une question de pose ? Nos conseillers techniques répondent aux couvreurs au',
-      docH: 'Documentation technique', docCat: 'Catalogue de ventilation (PDF, 31 pages, 5,6 Mo)', docTable: 'Tableau des dimensions et surfaces de ventilation : sur cette page', docLab: 'Rapport d’essai UL Canada : transmis aux professionnels qui en font la demande', docWar: 'Conditions de garantie' }
+      docH: 'Documentation technique', docCat: 'Catalogue complet (PDF, 6,7 Mo)', docTable: 'Tableau des dimensions et surfaces de ventilation : sur cette page', docLab: 'Rapport d’essai UL Canada : transmis aux professionnels qui en font la demande', docWar: 'Conditions de garantie' }
   : { prods: 'Products', title: seoTitle(p.name, kw, 'en'), desc: `${p.name}, ${p.sub.toLowerCase()}. ${h.label.split(',')[0]}: ${h.v} ${h.u}. Custom made in Quebec, in the colour of your roof, in 5 days.`,
       tags: ['Made in 5 days', 'Colour matched', 'Canadian steel', 'Custom sizes'], pitch: 'Pitch', tested: 'Tested to CAN3-A93-M82', quote: 'Get a quote for this product', custom: 'Need a custom size? Enter your dimensions in the quote request or call a technical advisor.', five: 'Made in 5 business days from order confirmation. Delivery extra.', feine: 'The curb base sits on a wooden curb box, available from Multi-Moulures, for easier installation and solid support.',
       specs: 'Technical specifications', dims: 'Sizes and dimensions', note: 'CFM figures are estimates calculated from the net free ventilating area (NFVA).', war: 'Limited lifetime warranty on manufacturing defects, 10 years on paint',
       lab: 'Tested to CAN3-A93-M82 (R2003) by UL Canada, an ISO/IEC 17025 accredited laboratory. These are performance tests to the standard, not a product certification.', same: 'In the same category', mat: 'Prepainted G90 galvanized steel',
       appsH: 'Applications', colH: 'Available colours', col: 'Made from prepainted steel in the Ideal Roofing, Vicwest, MAC, Agway Metals and Color Steels palettes, or matched from a sample.', colL: 'See the colours in stock', colQ: 'Ask for your colour',
       instH: 'Installation', inst: ['Installed by a professional roofer or contractor, following good roofing practice. This is a condition of the warranty.', 'Weatherproofing around the product (flashing, membranes, sealants) is the installer’s responsibility.'], instPitch: 'Compatible pitch:', instGuide: 'Installation question? Our technical advisors answer roofers at',
-      docH: 'Technical documentation', docCat: 'Ventilation catalogue (PDF, French, 31 pages, 5.6 MB)', docTable: 'Sizes and ventilating area table: on this page', docLab: 'UL Canada test report: sent to professionals on request', docWar: 'Warranty terms' };
+      docH: 'Technical documentation', docCat: 'Full catalogue (PDF, French, 6.7 MB)', docTable: 'Sizes and ventilating area table: on this page', docLab: 'UL Canada test report: sent to professionals on request', docWar: 'Warranty terms' };
 const hh = (x: string) => `${p.name}${fr ? ' : ' : ': '}${x.charAt(0).toLowerCase() + x.slice(1)}`;
 const [iw, ih] = (sizes as Record<string, number[]>)[p.slug] ?? [460, 460];
 const crumbs: [string, string][] = [[L.prods, routes.products[lang]]];
 if (fam) crumbs.push([fam === 'airm300' ? 'AirM300' : 'AirM100', `${routes.products[lang]}${fam}/`]);
+const fiche = ficheOf(p.slug);
+const ficheLabel = fiche && (fr ? `Fiche technique ${p.name} (PDF, ${fiche.kb} Ko)` : `${p.name} spec sheet (PDF, French, ${fiche.kb} KB)`);
 const props = p.specs.map(([k, v]) => ({ '@type': 'PropertyValue', name: k, value: v }));
 const schema = [{ '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.desc, category: cat.name, image: `${site.url}/img/${p.slug}.webp`, url: site.url + productUrl(p.slug, lang), sku: p.slug, '@id': site.url + productUrl(p.slug, lang) + '#product', brand: { '@type': 'Brand', name: 'Multi-Ventilation' }, manufacturer: { '@id': site.url + '/#org' }, material: L.mat, countryOfOrigin: 'CA', additionalProperty: props }];
 ---
@@ -57,6 +60,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Product', name: p.
         {p.pitch && <li>{L.pitch} {p.pitch}</li>}{p.tested && <li>{L.tested}</li>}
       </ul>
       <p class="btns"><a class="btn copper" href={quoteUrl}>{L.quote}</a><a class="btn ghost" href={'tel:' + site.phone}>{site.phoneDisplay}</a></p>
+      {fiche && <p class="fdl"><a href={fiche.url} download>{fr ? 'Télécharger la fiche technique (PDF)' : 'Download the spec sheet (PDF, French)'} ↓</a></p>}
       <p class="mn">{L.five} {L.custom}</p>
       {p.slug.endsWith('-feine') && <p class="mn">{L.feine}</p>}
       {fam && <p class="fam"><a href={`${routes.products[lang]}${fam}/`}>{fr ? `Voir toutes les bases ${fam === 'airm300' ? 'AirM300' : 'AirM100'}` : `See all ${fam === 'airm300' ? 'AirM300' : 'AirM100'} bases`} →</a></p>}
@@ -68,6 +72,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Product', name: p.
     <section><h2>{hh(L.colH)}</h2><p>{L.col}</p><p><a href={routes.colours[lang]}>{L.colL} →</a></p></section>
     <section><h2>{hh(L.instH)}</h2><ul>{L.inst.map((x) => <li>{x}</li>)}{p.pitch && <li>{L.instPitch} {p.pitch}.</li>}<li>{L.instGuide} <a href={'tel:' + site.phone}>{site.phoneDisplay}</a>.</li></ul></section>
     <section><h2>{hh(L.docH)}</h2><ul class="docs">
+      {fiche && <li><a class="fiche" href={fiche.url} download>{ficheLabel}</a></li>}
       <li><a href="/docs/catalogue-multi-ventilation.pdf" download>{L.docCat}</a></li>
       <li>{L.docTable}</li>
       {p.tested && <li>{L.docLab}{fr ? ' : ' : ': '}<a href={quoteUrl}>{fr ? 'demander le rapport' : 'request the report'}</a></li>}
@@ -119,4 +124,4 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Product', name: p.
   table.spec{font-variant-numeric:tabular-nums}
   table.spec th[scope=row]{font-weight:400;text-align:left;padding:10px 12px;border-bottom:1px solid var(--mm-rule);background:transparent;color:inherit}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-</style>
+.fdl{margin:12px 0 0;font-family:var(--font-display);font-weight:700}.fdl a{color:var(--mm-navy)}</style>
