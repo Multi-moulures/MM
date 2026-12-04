@@ -5,11 +5,11 @@ import { sheets } from '../data/catalogue';
 import CatalogueDownload from './CatalogueDownload.astro';
 const { lang } = Astro.props as { lang: Lang };
 const fr = lang === 'fr';
-const groups = [['premium', fr ? 'Pliage premium' : 'Premium products'], ['essentiels', fr ? 'Pliage essentiels' : 'Essential profiles']] as const;
+const groups = [['premium', fr ? 'Pliage premium' : 'Premium products'], ['essentiels', fr ? 'Pliage essentiels' : 'Essential profiles'], ['accessoires', fr ? 'Produits distribués' : 'Distributed products']] as const;
 ---
 <Inner lang={lang} alt={routes.sheets[fr ? 'en' : 'fr']}
-  title={fr ? 'Fiches techniques : larmier GCR, persiennes, barres en Z, noues | Multi-Moulures' : 'Spec sheets: drip flashing, louvres, Z bars, valleys | Multi-Moulures'}
-  description={fr ? 'Fiches techniques Multi-Moulures : larmier métallique recommandé par la GCR, persiennes architecturales, volets décoratifs, barres en L, U et Z, départ d’aluminium, noue, profilé oméga, solin de coin.' : 'Multi-Moulures spec sheets: GCR recommended drip flashing, architectural louvres, decorative shutters, L, U and Z bars, aluminium starter, valley, omega profile, corner flashing.'}
+  title={fr ? `Fiches techniques : larmier, barres, noue | Multi-Moulures` : `Spec sheets: drip flashing, bars, valley | Multi-Moulures`}
+  description={fr ? `Larmier métallique conforme au code, barres en L, U et Z, noue, profilé oméga, solin de coin, volets décoratifs : dimensions, calibres et normes.` : `Code compliant metal drip flashing, L, U and Z bars, valley, omega profile, corner flashing, decorative shutters: dimensions, gauges and standards.`}
   kicker={fr ? 'Catalogue 2026' : '2026 catalogue'} h1={fr ? 'Fiches techniques' : 'Spec sheets'}
   lead={fr ? 'Dimensions, calibres et formats en stock de nos produits pliés.' : 'Dimensions, gauges and stock formats of our bent products.'}>
   <CatalogueDownload lang={lang} />
@@ -18,7 +18,7 @@ const groups = [['premium', fr ? 'Pliage premium' : 'Premium products'], ['essen
       <h2>{title}</h2>
       <div class="grid g4">
         {sheets.filter((s) => s.group === g).map((s) => (
-          <a class="card sc" href={routes.sheets[lang] + s.slug + '/'}>
+          <a class="card sc" href={s.mv ? s.mv[lang] : routes.sheets[lang] + s.slug + '/'}>
             <img src={`/img/produits/${s.slug}.webp`} alt={s.name[lang]} loading="lazy" />
             <h3>{s.name[lang]}</h3>
             <p>{s.tag[lang]}</p>

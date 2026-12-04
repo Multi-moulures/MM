@@ -12,8 +12,8 @@ const alu = colours.filter((c) => c.kind === 'alu');
 const steelCount = steel.reduce((a, b) => a + b.count, 0);
 ---
 <Inner lang={lang} alt={routes.inventory[fr ? 'en' : 'fr']}
-  title={fr ? 'Couleurs d’acier prépeint et métaux en stock : Ideal, Vicwest, MAC, Agway, Gentek | Multi-Moulures' : 'Prepainted steel colours and metals in stock: Ideal, Vicwest, MAC, Agway, Gentek | Multi-Moulures'}
-  description={fr ? `Moulures dans la couleur exacte de votre toiture : ${steelCount} couleurs d’acier prépeint de 5 fabricants et 90 couleurs d’aluminium Gentek. Acier galvanisé calibres 12 à 30, prépeint 22 à 30.` : `Flashings in the exact colour of your roof: ${steelCount} prepainted steel colours from 5 manufacturers and 90 Gentek aluminium colours. Galvanized steel 12 to 30 gauge, prepainted 22 to 30.`}
+  title={fr ? `Couleurs d’acier prépeint et métaux | Multi-Moulures` : `Prepainted steel colours and metals | Multi-Moulures`}
+  description={fr ? `${steelCount} couleurs d’acier prépeint (Ideal, Vicwest, MAC, Agway, Color Steels) et 90 d’aluminium Gentek. Galvanisé calibres 12 à 30, prépeint 22 à 30.` : `${steelCount} prepainted steel colours (Ideal, Vicwest, MAC, Agway, Color Steels) and 90 Gentek aluminium colours. Galvanized 12 to 30 ga, prepainted 22 to 30.`}
   kicker={fr ? 'Inventaire' : 'Inventory'} h1={fr ? 'Couleurs et métaux en stock' : 'Colours and metals in stock'}
   lead={fr ? 'Du calibre 12 pour les pièces industrielles au calibre 30 pour la ferblanterie fine, le métal est déjà sur place. Nous plions vos moulures sans attendre l’usine, dans la couleur exacte de votre toiture.' : 'From 12 gauge for industrial parts to 30 gauge for fine sheet metal work, the metal is already here. We bend your flashings without waiting on the mill, in the exact colour of your roof.'}>
   <div class="stats">

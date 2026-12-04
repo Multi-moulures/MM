@@ -1,0 +1,43 @@
+---
+// Envoi des formulaires vers le worker (/api/formulaire), puis page de remerciement.
+// En cas d'échec, le message invite à appeler ou à écrire directement.
+---
+<script is:inline>
+  (function () {
+    document.querySelectorAll('form[data-form]').forEach(function (f) {
+      var fr = f.getAttribute('data-lang') !== 'en';
+      var out = document.createElement('p');
+      out.className = 'form-msg'; out.setAttribute('role', 'status'); out.hidden = true;
+      f.appendChild(out);
+      f.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var btn = f.querySelector('button[type=submit]');
+        var data = new FormData(f);
+        var size = 0;
+        f.querySelectorAll('input[type=file]').forEach(function (i) { for (var k = 0; k < i.files.length; k++) size += i.files[k].size; });
+        if (size > 10 * 1024 * 1024) {
+          out.hidden = false;
+          out.textContent = fr ? 'Les fichiers dépassent 10 Mo. Envoyez-les plutôt à info@multimoulures.com.' : 'Files exceed 10 MB. Please email them to info@multimoulures.com instead.';
+          return;
+        }
+        data.append('lang', fr ? 'fr' : 'en');
+        data.append('page', location.pathname);
+        btn.disabled = true; out.hidden = false;
+        out.textContent = fr ? 'Envoi en cours…' : 'Sending…';
+        try {
+          var r = await fetch('/api/formulaire', { method: 'POST', body: data });
+          if (!r.ok) throw new Error(String(r.status));
+          location.href = (fr ? '/merci/' : '/en/thank-you/') + '?f=' + encodeURIComponent(f.getAttribute('data-form'));
+        } catch (err) {
+          btn.disabled = false;
+          out.textContent = fr ? 'L’envoi n’a pas fonctionné. Appelez-nous au (450) 441-1226 ou écrivez à info@multimoulures.com.' : 'Sending failed. Call us at (450) 441-1226 or email info@multimoulures.com.';
+        }
+      });
+    });
+  })();
+</script>
+<style is:global>
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .form-msg{font-weight:600;color:var(--mm-navy);margin:8px 0 0}
+  .order .hint{display:block;font-size:13px;color:var(--mm-graphite);margin-top:4px}
+</style>

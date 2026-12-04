@@ -1,12 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import { company, routes, type Lang } from '../data/site';
+import { families } from '../data/catalogue';
 const { lang } = Astro.props as { lang: Lang };
 const fr = lang === 'fr';
 const other: Lang = fr ? 'en' : 'fr';
+const slugOf = (f: string) => families.find((x) => x.slug.fr === f)?.slug[lang];
 const c = fr ? {
-  title: 'Moulures de métal et ventilation de toiture sur mesure | Multi-Moulures',
-  desc: 'Fabricant québécois de moulures de métal et de ventilation de toiture sur mesure. Plus de 40 000 feuilles en stock, deux usines, moulures prêtes en 72 heures.',
+  title: 'Moulures de métal sur mesure en 72 h | Multi-Moulures',
+  desc: 'Plieur de tôle à Saint-Bruno-de-Montarville : plus de 160 profils de moulures sur mesure, 40 000 feuilles en stock, prêtes en 72 heures. Demandez un prix.',
   kicker: 'Fabricant québécois · Saint-Bruno-de-Montarville',
   h1: ['Sur mesure.', 'Sans', 'compromis.'],
   lead: 'Moulures de métal et produits de ventilation sur mesure, depuis plus de 35 ans.',
@@ -16,12 +18,15 @@ const c = fr ? {
   plantsK: 'Notre force', plantsH: 'Deux usines. Une seule exigence : la précision.', plantsP: 'Huit plieuses, dont une de 20 pieds, trois cisailles, deux poinçonneuses CNC et une équipe de 70 personnes qui plie pour les couvreurs depuis plus de 35 ans.', plantsL: 'Découvrir Multi-Moulures',
   ventK: 'Ventilation de toiture', ventH: 'Quand l’industrie compte en semaines, nous livrons en 5 jours.', ventL: 'Voir nos produits de ventilation',
   workK: 'Sur le chantier', workH: 'Nos pièces, installées.',
+  projH: 'Immeuble résidentiel en hauteur',
+  projP: 'Pour ce projet d’habitation, nous avons plié sur mesure les moulures de finition du revêtement : moulures en J, égouttements, contours de fenêtres et moulures en H, dans les couleurs du revêtement. Chaque pièce a été fabriquée selon les plans de l’entrepreneur et livrée par lots, au rythme du chantier.',
+  projAlt: 'Immeuble résidentiel de plusieurs étages en construction, revêtement blanc et gris avec moulures de finition Multi-Moulures',
+  projCta: 'Demander un prix pour votre projet',
   partH: 'Vos équipes sur le toit. Nos plieuses à l’atelier.', partP: 'Confiez-nous le volume, les pièces complexes et vos semaines de pointe : vos couvreurs restent là où ils rapportent.', partL: 'Calculer la valeur pour votre entreprise',
   endH: 'Parlons de votre prochain projet.', endL: 'Ouvrir un compte entrepreneur',
-  photo: 'Photo à venir',
 } : {
-  title: 'Custom metal flashings and roof vents | Multi-Moulures',
-  desc: 'Quebec manufacturer of custom metal flashings and roof vents. Over 40,000 sheets in stock, two plants, flashings ready in 72 hours.',
+  title: 'Custom metal flashings, ready in 72 hours | Multi-Moulures',
+  desc: 'Sheet metal bending in Saint-Bruno, Quebec: 160+ custom flashing profiles, 40,000 sheets in stock, ready in 72 hours. Request a quote.',
   kicker: 'Quebec manufacturer · Saint-Bruno-de-Montarville',
   h1: ['Made to measure.', 'No', 'compromise.'],
   lead: 'Custom metal flashings and ventilation products, for over 35 years.',
@@ -31,10 +36,16 @@ const c = fr ? {
   plantsK: 'Our strength', plantsH: 'Two plants. One standard: precision.', plantsP: 'Eight brakes, including a 20 foot brake, three shears, two CNC punches and a team of 70 that has been bending for roofers for over 35 years.', plantsL: 'Discover Multi-Moulures',
   ventK: 'Roof ventilation', ventH: 'While the industry counts in weeks, we deliver in 5 days.', ventL: 'See our roof vents',
   workK: 'On the jobsite', workH: 'Our parts, installed.',
+  projH: 'High-rise residential building',
+  projP: 'For this residential project, we custom bent the cladding finishing trims: J-trims, drip edges, window surrounds and H-trims, in the cladding colours. Every piece was made to the contractor’s drawings and delivered in batches, at the pace of the jobsite.',
+  projAlt: 'Multi-storey residential building under construction, white and grey cladding with Multi-Moulures finishing trims',
+  projCta: 'Get a quote for your project',
   partH: 'Your crews on the roof. Our brakes in the shop.', partP: 'Send us the volume, the complex parts and your peak weeks: your roofers stay where they earn.', partL: 'Calculate the value for your business',
   endH: 'Let’s talk about your next project.', endL: 'Open a contractor account',
-  photo: 'Photo to come',
 };
+const projLinks: [string, string | undefined][] = fr
+  ? [['Moulures de finition', slugOf('finition')], ['Moulures en J', slugOf('j-trim')], ['Égouttements', slugOf('egouttement')], ['Contours de fenêtres', slugOf('cadrage')], ['Moulures en H', undefined]]
+  : [['Finishing trims', slugOf('finition')], ['J-trims', slugOf('j-trim')], ['Drip edges', slugOf('egouttement')], ['Window surrounds', slugOf('cadrage')], ['H-trims', undefined]];
 ---
 <Base lang={lang} title={c.title} description={c.desc} alt={routes.home[other]} heroLogo>
   <section class="hero">
@@ -60,7 +71,7 @@ const c = fr ? {
   </div></section>
 
   <section class="section"><div class="wrap split">
-    <div class="ph-slot tall"><span class="todo">{c.photo} : les deux usines</span></div>
+    <img class="tall" style="object-fit:cover" src="/img/usine-plancher.webp" alt={fr ? 'Plancher de production de Multi-Moulures à Saint-Bruno-de-Montarville : plieuses, tables de travail et inventaire d’acier' : 'Multi-Moulures production floor in Saint-Bruno-de-Montarville: brakes, work tables and steel inventory'} width="1400" height="1054" loading="lazy" />
     <div>
       <p class="caps">{c.plantsK}</p>
       <h2>{c.plantsH}</h2>
@@ -85,18 +96,25 @@ const c = fr ? {
   <section class="section"><div class="wrap">
     <p class="caps">{c.workK}</p>
     <h2>{c.workH}</h2>
-    <div class="work">
-      {[1, 2, 3].map(() => <div class="ph-slot sq"><span class="todo">{c.photo}</span></div>)}
+    <div class="proj">
+      <img src="/img/realisations/immeuble-residentiel-revetement.webp" alt={c.projAlt} width="783" height="778" loading="lazy" />
+      <div>
+        <h3>{c.projH}</h3>
+        <p class="lead">{c.projP}</p>
+        <ul class="plinks">
+          {projLinks.map(([label, slug]) => <li>{slug ? <a href={`${routes.products[lang]}${slug}/`}>{label}</a> : label}</li>)}
+        </ul>
+        <a class="btn copper" href={routes.order[lang]}>{c.projCta}</a>
+      </div>
     </div>
   </div></section>
 
-  <section class="section part"><div class="wrap split rev">
-    <div>
+  <section class="section part"><div class="wrap">
+    <div style="max-width:760px">
       <h2>{c.partH}</h2>
       <p class="lead">{c.partP}</p>
       <a class="textlink" href={routes.calculator[lang]}>{c.partL} →</a>
     </div>
-    <div class="ph-slot tall"><span class="todo">{c.photo} : couvreurs au travail</span></div>
   </div></section>
 
   <section class="end"><div class="wrap ein">
@@ -147,6 +165,13 @@ const c = fr ? {
   @media (min-width:900px){.vin{grid-template-columns:1.4fr 1fr}}
   .vent h2{color:#fff;font-size:clamp(28px,4vw,46px);line-height:1.12;margin:12px 0 28px}
   .vent img{max-height:320px;width:auto;justify-self:center;filter:drop-shadow(0 20px 30px rgba(0,0,0,.35))}
+  .proj{display:grid;gap:32px;margin-top:24px;align-items:center}
+  @media (min-width:900px){.proj{grid-template-columns:1fr 1fr}}
+  .proj img{width:100%;height:auto;display:block}
+  .proj h3{font-size:24px;margin:0 0 12px}
+  .plinks{list-style:none;padding:0;margin:0 0 24px;display:flex;flex-wrap:wrap;gap:8px}
+  .plinks li{background:var(--mm-mist);padding:6px 12px;font-size:15px}
+  .plinks a{color:var(--mm-navy)}
   .work{display:grid;gap:16px;margin-top:24px}
   @media (min-width:700px){.work{grid-template-columns:repeat(3,1fr)}}
   .part{background:var(--mm-copper-tint)}

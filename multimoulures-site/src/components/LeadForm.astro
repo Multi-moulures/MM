@@ -9,7 +9,9 @@ const volumes = fr
   ? ['Moins de 25 000 $', '25 000 $ à 100 000 $', '100 000 $ à 500 000 $', 'Plus de 500 000 $', 'Je ne sais pas']
   : ['Under $25,000', '$25,000 to $100,000', '$100,000 to $500,000', 'Over $500,000', 'Not sure'];
 ---
-<form class="order" method="post" action="#">
+<form class="order" method="post" action="/api/formulaire" data-form={kind === "reseller" ? "distributeur" : "compte"} data-lang={lang}>
+  <input type="hidden" name="formulaire" value={kind === "reseller" ? "distributeur" : "compte"} />
+  <label class="hp" aria-hidden="true">Site web<input name="site_web" tabindex="-1" autocomplete="off" /></label>
   <label>{fr ? 'Entreprise' : 'Company'}<input name="company" required autocomplete="organization" /></label>
   <label>{fr ? 'Votre nom' : 'Your name'}<input name="name" required autocomplete="name" /></label>
   <label>{fr ? 'Téléphone' : 'Phone'}<input name="phone" type="tel" required autocomplete="tel" /></label>
@@ -25,5 +27,4 @@ const volumes = fr
   <p class="consent">{fr ? <>En envoyant ce formulaire, vous acceptez que Multi-Moulures utilise vos renseignements pour répondre à votre demande, selon notre <a href={routes.privacy.fr}>politique de confidentialité</a>.</> : <>By sending this form, you agree that Multi-Moulures may use your information to answer your request, as described in our <a href={routes.privacy.en}>privacy policy</a>.</>}</p>
   <button class="btn" type="submit">{fr ? 'Envoyer' : 'Send'}</button>
   <p style="font-size:15px;color:var(--mm-graphite);margin:0">{fr ? 'Réservé aux professionnels. Vous êtes propriétaire ? Demandez à votre couvreur de commander chez Multi-Moulures.' : 'For professionals only. Homeowner? Ask your roofer to order from Multi-Moulures.'}</p>
-  <p class="todo">{fr ? 'Formulaire à brancher : envoi vers info@multimoulures.com.' : 'Form to connect: sends to info@multimoulures.com.'}</p>
 </form>

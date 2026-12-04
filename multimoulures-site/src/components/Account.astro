@@ -6,8 +6,8 @@ const { lang } = Astro.props as { lang: Lang };
 const fr = lang === 'fr';
 ---
 <Inner lang={lang} alt={routes.account[fr ? 'en' : 'fr']}
-  title={fr ? 'Ouvrir un compte entrepreneur | Multi-Moulures' : 'Open a contractor account | Multi-Moulures'}
-  description={fr ? 'Compte entrepreneur Multi-Moulures pour couvreurs et entrepreneurs : commandes récurrentes simplifiées, conditions de volume, conseiller dédié.' : 'Multi-Moulures contractor account for roofers and contractors: simpler recurring orders, volume terms, a dedicated advisor.'}
+  title={fr ? `Compte entrepreneur pour couvreurs | Multi-Moulures` : `Contractor account for roofers | Multi-Moulures`}
+  description={fr ? `Ouvrez un compte Multi-Moulures : conseiller attitré, conditions selon vos volumes, recommandes simples, cueillette ou livraison au chantier.` : `Open a Multi-Moulures account: a dedicated advisor, volume based terms, easy reorders, pickup or jobsite delivery.`}
   kicker={fr ? 'Compte entrepreneur' : 'Contractor account'} h1={fr ? 'Ouvrir un compte entrepreneur' : 'Open a contractor account'}
   lead={fr ? 'Pour vos commandes récurrentes de moulures et de ventilation sur mesure.' : 'For your recurring custom flashing and vent orders.'}>
   <div class="grid g2">

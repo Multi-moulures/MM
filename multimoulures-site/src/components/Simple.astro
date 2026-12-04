@@ -6,14 +6,14 @@ const fr = lang === 'fr';
 const other: Lang = fr ? 'en' : 'fr';
 const meta = {
   regions: { h1: fr ? 'Régions desservies' : 'Service areas', title: fr ? 'Régions desservies : cueillette et livraison | Multi-Moulures' : 'Service areas: pickup and delivery | Multi-Moulures', d: fr ? 'Cueillette à Saint-Bruno-de-Montarville ou livraison sur chantier au Québec.' : 'Pickup in Saint-Bruno-de-Montarville or jobsite delivery in Quebec.' },
-  contact: { h1: 'Contact', title: fr ? 'Contact | Multi-Moulures, Saint-Bruno-de-Montarville' : 'Contact | Multi-Moulures, Saint-Bruno-de-Montarville', d: fr ? 'Téléphone, courriel et adresse de Multi-Moulures.' : 'Multi-Moulures phone, email and address.' },
+  contact: { h1: 'Contact', title: fr ? 'Contact et heures d’ouverture, Saint-Bruno | Multi-Moulures' : 'Contact and opening hours, Saint-Bruno | Multi-Moulures', d: fr ? '1410, rue Hocquart, Saint-Bruno-de-Montarville. Lundi au vendredi, 7 h 30 à 16 h 30. Tél. 450 441-1226. Visite d’usine sur rendez-vous.' : '1410 rue Hocquart, Saint-Bruno-de-Montarville. Monday to Friday, 7:30 a.m. to 4:30 p.m. Tel. 450 441-1226. Plant visits by appointment.' },
   careers: { h1: fr ? 'Emplois' : 'Careers', title: fr ? 'Emplois en pliage de métal à Saint-Bruno | Multi-Moulures' : 'Sheet metal jobs in Saint-Bruno | Multi-Moulures', d: fr ? 'Joignez une équipe de 70 personnes en pliage et fabrication de métal en feuille.' : 'Join a 70 person sheet metal bending and fabrication team.' },
 }[kind];
 ---
 <Inner lang={lang} alt={routes[kind][other]} title={meta.title} description={meta.d} h1={meta.h1}>
   {kind === 'contact' && (
     <div><div class="grid g4">
-      <div class="card"><h3>{fr ? 'Téléphone' : 'Phone'}</h3><p><a href={'tel:' + company.phone}>{company.phoneDisplay}</a></p></div>
+      <div class="card"><h3>{fr ? 'Téléphone' : 'Phone'}</h3><p><a href={'tel:' + company.phone}>{company.phoneDisplay}</a><br /><a href={'tel:' + company.phone2}>{company.phone2Display}</a></p></div>
       <div class="card"><h3>{fr ? 'Courriel' : 'Email'}</h3><p><a href={'mailto:' + company.email}>{company.email}</a></p></div>
       <div class="card"><h3>{fr ? 'Usine' : 'Plant'}</h3><p>{company.street}<br />{company.city} (Québec) {company.postal}</p></div>
       <div class="card"><h3>{fr ? 'Heures' : 'Hours'}</h3><p>{fr ? 'Lundi au vendredi' : 'Monday to Friday'}<br />{fr ? '7 h 30 à 16 h 30' : '7:30 a.m. to 4:30 p.m.'}</p><p style="font-size:15px">{fr ? 'Cueillette en continu. Téléphone fermé de 12 h à 12 h 30.' : 'Pickup open all day. Phones closed 12:00 to 12:30.'}</p></div>
@@ -30,5 +30,10 @@ const meta = {
       <div class="card"><h3>{fr ? 'Livraison au chantier' : 'Jobsite delivery'}</h3><p>{fr ? `Nous livrons dans ${company.deliveryArea.fr}. Votre chantier est ailleurs au Québec ou en Ontario ? Appelez-nous : on trouve une solution.` : `We deliver across ${company.deliveryArea.en}. Jobsite elsewhere in Quebec or Ontario? Call us and we will find a solution.`}</p><p style="margin-top:12px"><a class="btn" href={'tel:' + company.phone}>{company.phoneDisplay}</a></p></div>
     </div>
   )}
-  {kind === 'careers' && <p class="todo">{fr ? 'À compléter : postes ouverts. Cette page permet aux offres d’emploi de ne plus dépasser l’accueil dans les résultats de recherche.' : 'To complete: open positions.'}</p>}
+  {kind === 'careers' && (
+    <div class="card" style="max-width:760px">
+      <h2>{fr ? 'Pour postuler' : 'How to apply'}</h2>
+      <p>{fr ? 'Envoyez votre CV et le poste qui vous intéresse à ' : 'Send your résumé and the position you are interested in to '}<a href={'mailto:' + company.email + '?subject=' + encodeURIComponent(fr ? 'Candidature' : 'Job application')}>{company.email}</a>{fr ? ', ou appelez-nous au ' : ', or call us at '}<a href={'tel:' + company.phone}>{company.phoneDisplay}</a>.</p>
+    </div>
+  )}
 </Inner>

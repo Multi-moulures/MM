@@ -1,0 +1,14 @@
+---
+import Inner from './Inner.astro';
+import { routes, company, type Lang } from '../data/site';
+const { lang } = Astro.props as { lang: Lang };
+const fr = lang === 'fr';
+---
+<Inner lang={lang} noindex alt={fr ? '/en/thank-you/' : '/merci/'}
+  title={fr ? 'Merci, votre demande est envoyée | Multi-Moulures' : 'Thank you, your request was sent | Multi-Moulures'}
+  description={fr ? 'Votre demande est envoyée.' : 'Your request was sent.'}
+  h1={fr ? 'Merci, votre demande est envoyée' : 'Thank you, your request was sent'}
+  lead={fr ? `Un conseiller vous répond rapidement. Demande reçue avant ${company.quoteCutoff} un jour ouvrable : réponse le jour même.` : 'An advisor will get back to you shortly. Request received before 11 a.m. on a business day: same day answer.'}>
+  <p>{fr ? 'Pour une demande urgente, appelez-nous au ' : 'For an urgent request, call us at '}<a href={'tel:' + company.phone}>{company.phoneDisplay}</a>.</p>
+  <p class="btns"><a class="btn" href={routes.products[lang]}>{fr ? 'Voir les moulures' : 'See the flashings'}</a> <a class="btn" style="background:#fff;color:var(--mm-navy)" href={routes.home[lang]}>{fr ? 'Retour à l’accueil' : 'Back to home'}</a></p>
+</Inner>

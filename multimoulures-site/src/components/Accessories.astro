@@ -1,0 +1,31 @@
+---
+import Inner from './Inner.astro';
+import { routes, company, type Lang } from '../data/site';
+const { lang } = Astro.props as { lang: Lang };
+const fr = lang === 'fr';
+const groups = fr ? [
+  ['Fixation et étanchéité', ['Vis à tôle peintes|vis-a-tole', 'Vis de fixation|vis-de-fixation', 'Clous de finition', 'Clous de cuivre', 'Chevilles avec clou', 'Calfeutrant Mulco Supra Expert|calfeutrant-mulco', 'Fusil pour scellant', 'Peinture de retouche']],
+  ['Toiture', ['Arrêts à neige Avalanche|arret-a-neige-avalanche', 'Crépines', 'Drains de cuivre (16 oz, et 20 et 32 oz soudés)', 'Évent d’aluminium avec cap', 'Boîte de bois avec feine, pour les ventilateurs AirM']],
+  ['Accessoires d’évent fabriqués sur mesure', ['Évent de plomberie', 'Cap d’évent', 'Sleeve d’évent']],
+] : [
+  ['Fastening and sealing', ['Painted sheet metal screws|vis-a-tole', 'Fastening screws|vis-de-fixation', 'Finishing nails', 'Copper nails', 'Anchors with nail', 'Mulco Supra Expert caulking|calfeutrant-mulco', 'Caulking gun', 'Touch-up paint']],
+  ['Roofing', ['Avalanche snow stops|arret-a-neige-avalanche', 'Strainers', 'Copper drains (16 oz, and 20 and 32 oz soldered)', 'Aluminum vent with cap', 'Wood curb box with lid, for AirM roof vents']],
+  ['Custom fabricated vent accessories', ['Plumbing vent', 'Vent cap', 'Vent sleeve']],
+] as [string, string[]][];
+---
+<Inner lang={lang} alt={routes.accessories[fr ? 'en' : 'fr']}
+  title={fr ? 'Accessoires de toiture et produits distribués | Multi-Moulures' : 'Roofing accessories and distributed products | Multi-Moulures'}
+  description={fr ? 'Vis, clous, calfeutrant, peinture de retouche, arrêt de neige, drains de cuivre et accessoires d’évent, à ajouter à votre commande de moulures.' : 'Screws, nails, caulking, touch-up paint, snow stops, copper drains and vent accessories, to add to your flashing order.'}
+  kicker={fr ? 'Accessoires' : 'Accessories'} h1={fr ? 'Accessoires et produits distribués' : 'Accessories and distributed products'}
+  lead={fr ? 'Ajoutez ces produits à votre commande de moulures : tout arrive ensemble, en cueillette à Saint-Bruno ou livré au chantier.' : 'Add these products to your flashing order: everything arrives together, picked up in Saint-Bruno or delivered to the jobsite.'}>
+  <div class="grid g3">
+    {groups.map(([h, items]) => <div class="card"><h2>{h}</h2><ul class="ticks">{items.map((i) => { const [t, sl] = i.split('|'); return <li>{sl ? <a href={routes.sheets[lang] + sl + '/'}>{t}</a> : t}</li>; })}</ul></div>)}
+  </div>
+  <p class="more">{fr ? 'Formats, couleurs et disponibilité : demandez à un conseiller au ' : 'Sizes, colours and availability: ask an advisor at '}<a href={'tel:' + company.phone}>{company.phoneDisplay}</a>{fr ? ' ou ajoutez-les à votre ' : ' or add them to your '}<a href={routes.order[lang]}>{fr ? 'demande de prix' : 'quote request'}</a>.</p>
+  <p class="more">{fr ? 'Vous cherchez un chapeau chinois, une faîtière ventilée ou un ventilateur de toit ? Ils sont sur ' : 'Looking for a rain cap, a vented ridge cap or a roof vent? They are on '}<a href={fr ? 'https://multiventilation.ca/produits/' : 'https://multiventilation.ca/en/products/'}>{fr ? 'Multi-Ventilation, notre division de ventilation de toiture sur mesure' : 'Multi-Ventilation, our custom roof ventilation division'}</a>.</p>
+</Inner>
+<style>
+  .card h2{font-size:20px;margin-bottom:12px}
+  .ticks{padding-left:20px;display:grid;gap:6px;margin:0}
+  .more{margin-top:24px;max-width:760px}
+</style>

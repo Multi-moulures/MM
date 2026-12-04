@@ -1,0 +1,26 @@
+---
+import Inner from './Inner.astro';
+import { routes, type Lang } from '../data/site';
+import { termsFr, termsEn } from '../data/terms';
+const { lang } = Astro.props as { lang: Lang };
+const fr = lang === 'fr';
+const blocks = fr ? termsFr : termsEn;
+const link = (t: string) => t
+  .replace(fr ? /Politique de confidentialité/g : /Privacy Policy/g, (m) => `<a href="${routes.privacy[lang]}">${m}</a>`)
+  .replace(fr ? 'la page Contact' : 'the Contact page', (m) => `<a href="${routes.contact[lang]}">${m}</a>`)
+  .replace('rprp@multimoulures.com', '<a href="mailto:rprp@multimoulures.com">rprp@multimoulures.com</a>');
+---
+<Inner lang={lang} alt={routes.terms[fr ? 'en' : 'fr']}
+  title={fr ? 'Conditions d’utilisation du site | Multi-Moulures' : 'Website terms of use | Multi-Moulures'}
+  description={fr ? 'Conditions d’utilisation du site multimoulures.com : propriété intellectuelle, hyperliens, limitation de responsabilité et lois applicables.' : 'Terms of use of the multimoulures.com website: intellectual property, hyperlinks, limitation of liability and governing law.'}
+  h1={fr ? 'Conditions d’utilisation du site Web' : 'Website terms of use'}>
+  <div class="terms">
+    {blocks.map(([k, t]) => k === 'h' ? <h2>{t}</h2> : <p set:html={link(t)} />)}
+    <p class="upd">{fr ? 'Dernière modification : 12 octobre 2023' : 'Last revised: October 12, 2023'}</p>
+  </div>
+</Inner>
+<style>
+  .terms{max-width:820px}
+  .terms h2{font-size:20px;margin:32px 0 8px}
+  .upd{color:var(--mm-graphite);font-size:15px;margin-top:32px}
+</style>

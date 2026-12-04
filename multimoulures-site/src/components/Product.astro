@@ -1,5 +1,7 @@
 ---
 import Inner from './Inner.astro';
+import { clip, fitTitle } from '../data/seo';
+import { familyPdfs } from '../data/fiches';
 import { routes, company, type Lang } from '../data/site';
 import { families, sheets } from '../data/catalogue';
 const { lang, slug } = Astro.props as { lang: Lang; slug: string };
@@ -9,11 +11,12 @@ const f = families.find((x) => x.slug[lang] === slug)!;
 const related = (f.fiche || []).map((s) => sheets.find((x) => x.slug === s)).filter(Boolean);
 const label = (code: string) => code.replace(/-(\d+)$/, ' $1').replace(/-/g, ' ').toUpperCase();
 const schema = [{ '@context': 'https://schema.org', '@type': 'Product', name: f.name[lang], description: f.desc[lang], brand: { '@type': 'Brand', name: 'Multi-Moulures' }, manufacturer: { '@id': 'https://multimoulures.com/#org' }, material: fr ? 'Acier galvanisé, acier prépeint, aluminium' : 'Galvanized steel, prepainted steel, aluminium', image: `https://multimoulures.com/img/profils/${f.imgs[0]}.png` }];
+const pdfs = familyPdfs(f.slug.fr, lang);
 ---
 <Inner lang={lang} alt={routes.products[other] + f.slug[other] + '/'} schema={schema}
   crumbs={[[fr ? 'Moulures sur mesure' : 'Custom flashings', routes.products[lang]]]}
   title={`${f.name[lang]} ${fr ? 'sur mesure' : 'made to measure'} : ${f.imgs.length} ${fr ? 'profils' : 'profiles'} | Multi-Moulures`}
-  description={`${f.name[lang]} ${fr ? 'pliés sur mesure à Saint-Bruno-de-Montarville.' : 'custom bent in Saint-Bruno-de-Montarville, Quebec.'} ${f.desc[lang]}`}
+  description={clip(`${f.name[lang]} ${fr ? 'pliés sur mesure à Saint-Bruno-de-Montarville.' : 'custom bent in Saint-Bruno-de-Montarville, Quebec.'} ${f.desc[lang]}`)}
   kicker={`${f.imgs.length} ${fr ? (f.imgs.length > 1 ? 'profils' : 'profil') : (f.imgs.length > 1 ? 'profiles' : 'profile')}`} h1={f.name[lang]} lead={f.desc[lang]}>
   <h2>{fr ? 'Profils du catalogue' : 'Catalogue profiles'}</h2>
   <p>{fr ? 'Indiquez le code du profil dans votre demande, ou envoyez votre propre dessin.' : 'Quote the profile code in your request, or send your own drawing.'}</p>
@@ -39,8 +42,9 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Product', name: f.
     <div>
       {related.length > 0 && <>
         <h3>{fr ? 'Fiches techniques liées' : 'Related spec sheets'}</h3>
-        <ul class="rel">{related.map((r) => <li><a href={routes.sheets[lang] + r!.slug + '/'}>{r!.name[lang]}</a></li>)}</ul>
+        <ul class="rel">{related.map((r) => <li><a href={r!.mv ? r!.mv[lang] : routes.sheets[lang] + r!.slug + '/'}>{r!.name[lang]}</a></li>)}</ul>
       </>}
+      {pdfs.length > 0 && <div class="dl">{pdfs.map((d) => <a class="dlbtn" href={d.url} download><span>{d.label}</span><small>PDF, {d.kb} {fr ? 'Ko' : 'KB'}{fr ? '' : ', French'}</small></a>)}</div>}
       <p class="btns" style="margin-top:24px"><a class="btn" href={'tel:' + company.phone}>{fr ? 'Appeler un conseiller' : 'Call an advisor'}</a><a class="btn ghost" href={routes.order[lang]}>{fr ? 'Demander un prix' : 'Get a quote'}</a></p>
     </div>
   </div>

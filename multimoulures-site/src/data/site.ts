@@ -8,7 +8,7 @@ export const company = {
   street: '1410, rue Hocquart',
   city: 'Saint-Bruno-de-Montarville',
   region: 'QC',
-  postal: 'J3V 6B5',
+  postal: 'J3V 6E1',
   phone2: '+1-514-990-4848',
   phone2Display: '(514) 990-4848',
   foundedYears: 35,
@@ -29,7 +29,7 @@ export const company = {
   hours: { open: '07:30', close: '16:30', lunchFrom: '12:00', lunchTo: '12:30' },
   quoteCutoff: '11 h', // demande reçue avant cette heure = réponse le jour même (jours ouvrables)
   deliveryArea: { fr: 'le Grand Montréal et ses environs', en: 'Greater Montreal and surrounding areas' },
-  englishLive: false, // passer à true quand la version anglaise est prête (réindexation, sélecteur de langue, sitemap)
+  englishLive: true,
 };
 
 export type Lang = 'fr' | 'en';
@@ -39,7 +39,10 @@ export const routes = {
   promise: { fr: '/delai-72-heures/', en: '/en/72-hour-turnaround/' },
   order: { fr: '/demander-un-prix/', en: '/en/get-a-quote/' },
   products: { fr: '/moulures-sur-mesure/', en: '/en/custom-flashings/' },
-  vents: { fr: '/ventilation-sur-mesure/', en: '/en/custom-roof-vents/' },
+  vents: { fr: 'https://multiventilation.ca/', en: 'https://multiventilation.ca/en/' },
+  accessories: { fr: '/accessoires/', en: '/en/accessories/' },
+  terms: { fr: '/conditions-d-utilisation/', en: '/en/terms-of-use/' },
+  thanks: { fr: '/merci/', en: '/en/thank-you/' },
   calculator: { fr: '/plier-a-l-interne/', en: '/en/in-house-bending-cost/' },
   account: { fr: '/compte-entrepreneur/', en: '/en/contractor-account/' },
   distributors: { fr: '/distributeurs/', en: '/en/distributors/' },
@@ -50,7 +53,7 @@ export const routes = {
   regions: { fr: '/regions-desservies/', en: '/en/service-areas/' },
   contact: { fr: '/contact/', en: '/en/contact/' },
   careers: { fr: '/emplois/', en: '/en/careers/' },
-  warranty: { fr: '/garantie/', en: '/en/warranty/' },
+  warranty: { fr: 'https://multiventilation.ca/garantie/', en: 'https://multiventilation.ca/en/warranty/' },
   privacy: { fr: '/politique-de-confidentialite/', en: '/en/privacy-policy/' },
 } as const;
 

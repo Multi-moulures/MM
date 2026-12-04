@@ -5,8 +5,8 @@ const { lang } = Astro.props as { lang: Lang };
 const fr = lang === 'fr';
 ---
 <Inner lang={lang} alt={routes.promise[fr ? 'en' : 'fr']}
-  title={fr ? 'Délai de 72 heures sur les moulures sur mesure | Multi-Moulures' : '72 hour turnaround on custom flashings | Multi-Moulures'}
-  description={fr ? 'Comment Multi-Moulures fabrique vos moulures sur mesure en 72 heures : inventaire de 40 000 feuilles, 2 usines, 6 plieuses.' : 'How Multi-Moulures makes your custom flashings in 72 hours: 40,000 sheets in stock, 2 plants, 6 brakes.'}
+  title={fr ? `Moulures prêtes en 72 heures : comment | Multi-Moulures` : `Flashings ready in 72 hours: how | Multi-Moulures`}
+  description={fr ? `Plus de 40 000 feuilles en stock, deux usines et 8 plieuses : voilà pourquoi vos moulures sur mesure sont prêtes en 72 heures.` : `Over 40,000 sheets in stock, two plants and 8 brakes: that is why your custom flashings are ready in 72 hours.`}
   kicker={fr ? 'Nos délais' : 'Turnaround'}
   h1={fr ? 'Pourquoi nos délais sont si courts' : 'Why our turnaround is so short'}
   lead={fr ? 'Délai standard de 72 heures, cueillette à Saint-Bruno ou livraison sur votre chantier. Chantier bloqué ? Appelez-nous.' : '72 hour standard turnaround, pickup in Saint-Bruno or jobsite delivery. Jobsite stuck? Call us.'}>

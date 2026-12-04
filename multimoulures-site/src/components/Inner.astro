@@ -1,13 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import { routes, type Lang } from '../data/site';
-interface Props { lang: Lang; title: string; description: string; alt: string; h1: string; kicker?: string; lead?: string; schema?: object[]; crumbs?: [string, string][] }
-const { lang, title, description, alt, h1, kicker, lead, schema = [], crumbs = [] } = Astro.props;
+interface Props { lang: Lang; title: string; description: string; alt: string; h1: string; kicker?: string; lead?: string; schema?: object[]; crumbs?: [string, string][]; noindex?: boolean }
+const { lang, title, description, alt, h1, kicker, lead, schema = [], crumbs = [], noindex = false } = Astro.props;
 const site = 'https://multimoulures.com';
 const trail: [string, string][] = [[lang === 'fr' ? 'Accueil' : 'Home', routes.home[lang]], ...crumbs];
 const bc = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [...trail, [h1, Astro.url.pathname]].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: site + u })) };
 ---
-<Base lang={lang} title={title} description={description} alt={alt} schema={[bc, ...schema]}>
+<Base lang={lang} title={title} description={description} alt={alt} schema={[bc, ...schema]} noindex={noindex}>
   <section class="page-head">
     <div class="wrap">
       <div class="crumbs">{trail.map(([n, u]) => <><a href={u}>{n}</a> / </>)}<span>{h1}</span></div>

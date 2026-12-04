@@ -1,9 +1,12 @@
 ---
 import '../styles/global.css';
 import { company, nav, routes, t, type Lang } from '../data/site';
+import CookieConsent from '../components/CookieConsent.astro';
+import FormScript from '../components/FormScript.astro';
+import FormScript from '../components/FormScript.astro';
 
-interface Props { lang: Lang; title: string; description: string; alt: string; schema?: object[]; heroLogo?: boolean }
-const { lang, title, description, alt, schema = [], heroLogo = false } = Astro.props;
+interface Props { lang: Lang; title: string; description: string; alt: string; schema?: object[]; heroLogo?: boolean; noindex?: boolean }
+const { lang, title, description, alt, schema = [], heroLogo = false, noindex = false } = Astro.props;
 const tx = t[lang];
 const site = 'https://multimoulures.com';
 const path = Astro.url.pathname;
@@ -28,8 +31,10 @@ const org = {
   knowsLanguage: ['fr', 'en'],
   areaServed: [{ '@type': 'City', name: 'Montréal' }, { '@type': 'AdministrativeArea', name: 'Montérégie' }, { '@type': 'AdministrativeArea', name: 'Québec' }],
   openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: company.hours.open, closes: company.hours.close }],
+  subOrganization: { '@type': 'Organization', '@id': 'https://multiventilation.ca/#org', name: 'Multi-Ventilation', url: 'https://multiventilation.ca' },
   audience: { '@type': 'BusinessAudience', name: lang === 'fr' ? 'Couvreurs, entrepreneurs et revendeurs' : 'Roofers, contractors and resellers' },
 };
+const web = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': site + '/#website', url: site, name: 'Multi-Moulures', inLanguage: ['fr-CA', 'en-CA'], publisher: { '@id': site + '/#org' } };
 ---
 <!doctype html>
 <html lang={lang === 'fr' ? 'fr-CA' : 'en-CA'}>
@@ -42,12 +47,22 @@ const org = {
   {en && <link rel="alternate" hreflang="fr-CA" href={site + frPath} />}
   {en && <link rel="alternate" hreflang="en-CA" href={site + enPath} />}
   {en && <link rel="alternate" hreflang="x-default" href={site + frPath} />}
-  {!en && lang === 'en' && <meta name="robots" content="noindex,nofollow" />}
+  {(noindex || (!en && lang === 'en')) && <meta name="robots" content="noindex,nofollow" />}
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:locale" content={lang === 'fr' ? 'fr_CA' : 'en_CA'} />
   <link rel="icon" href="/img/mm.png" />
-  <script type="application/ld+json" set:html={JSON.stringify([org, ...schema])} />
+  <!-- Google Analytics 4 avec Consent Mode v2 : tout est refusé par défaut, accordé seulement après « Accepter ». -->
+  <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-DZNFR9DSX7"></script>
+  <script is:inline>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+    try { if (localStorage.getItem('mm-consent') === 'granted') gtag('consent', 'update', { analytics_storage: 'granted' }); } catch (e) {}
+    gtag('js', new Date());
+    gtag('config', 'G-DZNFR9DSX7');
+  </script>
+  <script type="application/ld+json" set:html={JSON.stringify([org, web, ...schema])} />
 </head>
 <body>
   <header class={heroLogo ? "top home" : "top"}>
@@ -59,7 +74,7 @@ const org = {
         {nav.map((n) => <a href={routes[n.key][lang]} aria-current={path === routes[n.key][lang] ? 'page' : undefined}>{n[lang]}</a>)}
       </nav>
       <div class="actions">
-        {(en || lang === 'en') && <a class="lang" href={alt} hreflang={lang === 'fr' ? 'en' : 'fr'}>{tx.switchLang}</a>}
+        {(en || lang === 'en') && <a class="lang" href={alt} hreflang={lang === 'fr' ? 'en' : 'fr'} title={tx.switchLang} aria-label={tx.switchLang}>{lang === 'fr' ? 'EN' : 'FR'}</a>}
         <a class="btn small copper" href={'tel:' + company.phone}>{tx.callAdvisor}</a>
         <details class="menu">
           <summary aria-label="Menu"><span></span><span></span><span></span></summary>
@@ -91,21 +106,27 @@ const org = {
           <a href={routes.account[lang]}>{tx.account}</a>
           <a href={routes.distributors[lang]}>{lang === 'fr' ? 'Distributeurs' : 'Distributors'}</a>
           <a href={routes.faq[lang]}>FAQ</a>
+          <a href={routes.accessories[lang]}>{lang === 'fr' ? 'Accessoires' : 'Accessories'}</a>
           <a href={routes.careers[lang]}>{lang === 'fr' ? 'Emplois' : 'Careers'}</a>
-          <a href={company.ventilationSite}>Multi-Ventilation</a>
+          <a href={lang === 'fr' ? company.ventilationSite + '/' : company.ventilationSite + '/en/'}>{lang === 'fr' ? 'Ventilation de toiture sur mesure' : 'Custom roof ventilation'}</a>
           <a href={routes.warranty[lang]}>{lang === 'fr' ? 'Garantie ventilation' : 'Ventilation warranty'}</a>
           <a href={routes.privacy[lang]}>{lang === 'fr' ? 'Confidentialité' : 'Privacy'}</a>
+          <a href={routes.terms[lang]}>{lang === 'fr' ? 'Conditions d’utilisation' : 'Terms of use'}</a>
+          <a href="#" data-consent-open>{lang === 'fr' ? 'Gérer les témoins' : 'Manage cookies'}</a>
         </p>
       </div>
     </div>
     <div class="wrap legal">© {new Date().getFullYear()} {company.name} {tx.rights}</div>
   </footer>
+  <CookieConsent lang={lang} />
+  <FormScript />
+  <FormScript />
 </body>
 </html>
 
 <style>
   .top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--mm-rule)}
-  .bar{display:flex;align-items:center;gap:24px;min-height:100px}
+  .bar{display:flex;align-items:center;gap:20px;min-height:100px}
   .brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
   .brand .logo{height:84px;width:auto;margin-block:6px}
   nav{display:flex;gap:18px;margin-left:auto}
@@ -115,11 +136,11 @@ const org = {
   nav a{white-space:nowrap;font-family:var(--font-display);font-weight:600;font-size:14px;color:var(--mm-slate);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
   nav a:hover,nav a[aria-current]{color:var(--mm-navy);border-color:var(--mm-copper)}
   .actions{display:flex;align-items:center;gap:16px}
-  .lang{font-size:14px;color:var(--mm-graphite)}
+  .lang{font-family:var(--font-display);font-weight:700;font-size:13px;color:var(--mm-navy);border:1px solid var(--mm-rule);padding:6px 9px;text-decoration:none}
   .btn.small{padding:10px 16px;font-size:14px;white-space:nowrap}
-  @media (max-width:1240px){nav{display:none}.actions{margin-left:auto}.lang{display:none}}
+  @media (max-width:1300px){nav{display:none}.actions{margin-left:auto}.lang{display:none}}
   .menu{position:relative;display:none}
-  @media (max-width:1240px){.menu{display:block}}
+  @media (max-width:1300px){.menu{display:block}}
   .menu summary{list-style:none;cursor:pointer;width:44px;height:44px;display:grid;place-content:center;gap:5px;border:1px solid var(--mm-rule)}
   .menu summary::-webkit-details-marker{display:none}
   .menu summary span{display:block;width:20px;height:2px;background:var(--mm-navy)}
