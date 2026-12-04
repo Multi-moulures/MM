@@ -18,7 +18,7 @@ const fam = p.slug.startsWith('airm300') ? 'airm300' : p.slug.startsWith('airm10
 const kw = keyword(p, lang);
 const myApps = appsOf(p).map((id) => apps.find((a) => a.id === id)!);
 const pairSlugs = p.cat === 'soffites' ? ['airm300-base-ajustable', 'faitiere-ventilee', 'dome-480', 'ventilateur-2422'] : p.cat === 'aerateurs' ? ['soffite-ventile-oblong-50', 'soffite-ventile-oblong', 'soffite-ventilation-cachee', 'solin-de-mansarde-ventile'] : [];
-const pair = pairSlugs.filter((s) => s !== p.slug).map((s) => products.find((x) => x.slug === s)!).filter(Boolean);
+const pair = p.slug === 'cap-cheminee-couronne-architecturale' ? [] : pairSlugs.filter((s) => s !== p.slug).map((s) => products.find((x) => x.slug === s)!).filter(Boolean);
 const pairH = p.cat === 'soffites' ? (fr ? 'Complétez avec une sortie d’air au toit' : 'Pair with a roof exhaust vent') : (fr ? 'Complétez avec une entrée d’air au soffite' : 'Pair with a soffit air intake');
 const pairP = fr ? 'Une ventilation d’entretoit efficace équilibre l’entrée d’air en bas du toit et la sortie d’air en haut.' : 'Effective attic ventilation balances air intake low on the roof with exhaust high on the roof.';
 const quoteUrl = `${routes.quote[lang]}?produit=${p.slug}`;
@@ -73,20 +73,28 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Product', name: p.
     <section><h2>{hh(L.instH)}</h2><ul>{L.inst.map((x) => <li>{x}</li>)}{p.pitch && <li>{L.instPitch} {p.pitch}.</li>}<li>{L.instGuide} <a href={'tel:' + site.phone}>{site.phoneDisplay}</a>.</li></ul></section>
     <section><h2>{hh(L.docH)}</h2><ul class="docs">
       {fiche && <li><a class="fiche" href={fiche.url} download>{ficheLabel}</a></li>}
+      {p.drawing && <li><a class="fiche" href={p.drawing.pdf} download>{fr ? 'Gabarit de mesures à remplir (PDF, bilingue)' : 'Measurement template to fill in (PDF, bilingual)'}</a></li>}
       <li><a href="/docs/catalogue-multi-ventilation.pdf" download>{L.docCat}</a></li>
-      <li>{L.docTable}</li>
+      {!p.drawing && <li>{L.docTable}</li>}
       {p.tested && <li>{L.docLab}{fr ? ' : ' : ': '}<a href={quoteUrl}>{fr ? 'demander le rapport' : 'request the report'}</a></li>}
       <li><a href={routes.warranty[lang]}>{L.docWar}</a></li>
     </ul></section>
   </div>
 
-  <div class="grid g2" style="margin-top:48px">
+  {p.drawing && (
+    <section class="drawing"><h2>{fr ? 'Les mesures dont nous avons besoin' : 'The measurements we need'}</h2>
+      <p>{fr ? 'Chaque cap est fabriqué sur mesure. Indiquez-nous les mesures A à L dans votre demande de prix, ou téléchargez le gabarit, remplissez-le et joignez-le à votre demande.' : 'Every cap is custom made. Give us measurements A to L in your quote request, or download the template, fill it in and attach it to your request.'}</p>
+      <img src={p.drawing.src} alt={fr ? `${p.name} : dessin technique avec les mesures A à L` : `${p.name}: technical drawing with measurements A to L`} width="1150" height="505" loading="lazy" />
+      <p class="fdl"><a href={p.drawing.pdf} download>{fr ? 'Télécharger le gabarit de mesures (PDF)' : 'Download the measurement template (PDF)'} ↓</a></p>
+    </section>
+  )}
+  <div class="grid g2" style="margin-top:48px;align-items:start">
     <table class="spec"><caption class="sr">{L.specs} : {p.name}</caption><tr><th colspan="2" scope="col">{L.specs}</th></tr>{p.specs.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}</table>
     <div>
       <h2 class="th">{hh(L.dims)}</h2>
       <div class="scroll"><table class="spec"><caption class="sr">{L.dims} : {p.name}</caption><tr>{p.table.head.map((x) => <th scope="col">{x}</th>)}</tr>{p.table.rows.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</table></div>
       {p.table.note && <p class="mn">{p.table.note}</p>}
-      <p class="mn">{L.note} <a href={routes.warranty[lang]}>{L.war}</a>.</p>
+      <p class="mn">{!p.drawing && <>{L.note} </>}<a href={routes.warranty[lang]}>{L.war}</a>.</p>
       {p.tested && <p class="mn">{L.lab}</p>}
     </div>
   </div>
@@ -100,6 +108,9 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Product', name: p.
 </Inner>
 <style>
   .real{margin-top:64px}
+  .drawing{margin-top:48px;padding-top:32px;border-top:1px solid var(--mm-rule)}
+  .drawing h2{font-size:22px}
+  .drawing img{display:block;width:100%;height:auto;margin:20px 0 8px;border:1px solid var(--mm-rule);background:#fff}
   .real figure{margin:0 0 28px}
   .real img{width:100%;height:auto;display:block}
   .real figcaption{font-size:14px;color:var(--mm-graphite);margin-top:8px}

@@ -5,4 +5,7 @@ export const realisations: Record<string, Ph[]> = {
     { src: '/img/realisations/persiennes-architecturales-toit.webp', w: 1105, h: 620, fr: 'Persiennes architecturales installées en écran d’équipements sur le toit d’un immeuble.', en: 'Architectural louvres installed as an equipment screen on a building roof.' },
     { src: '/img/realisations/persiennes-architecturales-toit-2.webp', w: 1400, h: 375, fr: 'Même projet, en cours d’installation : les persiennes dissimulent les équipements mécaniques du toit.', en: 'Same project, during installation: the louvres screen the rooftop mechanical equipment.' },
   ],
+  'airm300-base-pignon': [
+    { src: '/img/realisations/airm300-base-pignon-conduit-ventile.webp', w: 1400, h: 1050, fr: 'Conduit ventilé sur mesure installé sur le faîte à la place d’une faîtière traditionnelle, coiffé de deux AirM300 à base pignon. Tout l’ensemble a été fabriqué par Multi-Moulures et ajusté à la pente du toit.', en: 'Custom ventilated duct installed along the ridge in place of a traditional ridge vent, topped with two AirM300 gable base vents. The entire assembly was built by Multi-Moulures and fitted to the roof pitch.' },
+  ],
 };

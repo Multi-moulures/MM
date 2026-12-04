@@ -21,7 +21,7 @@ export const routes = {
 // Adresses anglaises des fiches (les anciennes adresses en français sont redirigées en 301 par le worker).
 export const enSlugs: Record<string, string> = {
   couleurs: 'colours', 'airm300-base-ajustable': 'airm300-adjustable-base', 'airm300-base-pignon': 'airm300-ridge-base', 'airm300-base-plate': 'airm300-flat-roof-base', 'airm300-base-feine': 'airm300-curb-base',
-  'airm100-base-ajustable': 'airm100-adjustable-base', 'airm100-base-feine': 'airm100-curb-base', 'ventilateur-2422': '2422-low-profile-roof-vent', 'faitiere-ventilee': 'vented-ridge-cap', 'chapeau-chinois': 'rain-cap',
+  'airm100-base-ajustable': 'airm100-adjustable-base', 'airm100-base-feine': 'airm100-curb-base', 'ventilateur-2422': '2422-low-profile-roof-vent', 'faitiere-ventilee': 'vented-ridge-cap', 'chapeau-chinois': 'rain-cap', 'cap-cheminee-couronne-architecturale': 'architectural-crown-chimney-cap',
   'dome-480': 'dome-480', 'col-de-cygne': 'gooseneck-vent', 'louvre': 'wall-louvre', 'vr-rectangulaire': 'rectangular-louvered-roof-vent', 'vr-triangulaire': 'triangular-louvered-roof-vent',
   'sortie-murale-commerciale': 'commercial-wall-vent', 'persiennes-architecturales': 'architectural-louvres', 'boite-a-clapets-multiples': 'multi-port-roof-exhaust-box',
   'cmm-4': 'cmm-4-roof-exhaust-cap', 'sortie-murale-de-ventilation': 'wall-vent', 'soffite-ventilation-cachee': 'hidden-vent-steel-soffit', 'soffite-mural-anti-rafale': 'wind-resistant-wall-soffit',

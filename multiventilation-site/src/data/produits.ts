@@ -13,6 +13,7 @@ export type Product = {
   pitch?: string; tested?: boolean; specs: [string, string][];
   table: { head: string[]; rows: string[][]; note?: string };
   check?: string; // point à vérifier dans le catalogue
+  drawing?: { src: string; pdf: string };
 };
 
 const std: [string, string][] = [['Finition', 'Acier prépeint'], ['Grillage', 'Acier perforé antirongeur intégré à la structure'], ['Protection au vent', 'Déflecteur anti-rafale']];
@@ -112,6 +113,12 @@ export const products: Product[] = [
     metric: { v: '4 et 5', u: 'po', label: 'Diamètres en inventaire', note: 'Autres diamètres sur mesure' },
     specs: [['Usage', 'Finition de conduit d’évent'], ['Fonction', 'Limite l’infiltration d’eau et de débris'], ['Diamètres en inventaire', '4 et 5 po, galvanisé'], ['Sur mesure', 'Autres diamètres sur demande'], ['Matériel', 'Acier galvanisé ou prépeint']],
     table: { head: ['Diamètre', 'Finition', 'Disponibilité'], rows: [['4 po', 'Galvanisé', 'En inventaire'], ['5 po', 'Galvanisé', 'En inventaire'], ['Sur mesure', 'Galvanisé ou prépeint', 'Fabriqué sur commande']] } },
+  { slug: 'cap-cheminee-couronne-architecturale', name: 'Cap de cheminée à couronne architecturale', cat: 'evacuation', sub: 'Couronne décorative à joints debout',
+    desc: 'Même fonction qu’un cap de cheminée : il ferme et protège le dessus d’une cheminée ou d’une ouverture en toiture. Sa couronne décorative à pans inclinés et à joints debout lui donne une allure architecturale qui s’harmonise aux toitures et aux revêtements métalliques. Offert en acier galvanisé prépeint ou en cuivre, il est fabriqué entièrement sur mesure, selon les dimensions de la cheminée.',
+    metric: { v: '100', u: '% sur mesure', label: 'Fabriqué selon les dimensions de votre cheminée', note: 'Mesures A à L : voir le gabarit' },
+    specs: [['Usage', 'Cap de cheminée ou d’ouverture en toiture'], ['Couronne', 'Pans inclinés à joints debout'], ['Largeur, profondeur, hauteur', 'Sur mesure'], ['Calibres', '26 ga, 24 ga'], ['Matériel', 'Acier galvanisé G90 prépeint ou cuivre'], ['Finition', 'Couleur au choix, ou cuivre naturel']],
+    table: { head: ['Mesure', 'Description'], rows: [['A', 'Largeur extérieure de la cheminée'], ['B', 'Profondeur extérieure de la cheminée'], ['C', 'Longueur du dessus de la couronne'], ['D', 'Largeur du dessus de la couronne'], ['E', 'Hauteur de la couronne'], ['F', 'Hauteur totale'], ['G', 'Angle de la couronne (degrés)'], ['H', 'Débord de la jupe'], ['I', 'Hauteur de la jupe'], ['J', 'Hauteur de la base'], ['K', 'Largeur intérieure de la base'], ['L', 'Largeur du rebord de la couronne']], note: 'Indiquez les mesures A à L dans votre demande de prix, ou joignez le gabarit rempli.' },
+    drawing: { src: '/img/cap-cheminee-couronne-architecturale-mesures.svg', pdf: '/docs/gabarit-cap-cheminee-couronne-architecturale.pdf' } },
   { slug: 'boite-a-clapets-multiples', name: 'Boîte à clapets multiples', cat: 'evacuation', sub: 'Regroupement de conduits d’évacuation sur toiture',
     desc: 'Boîte de raccordement en acier qui regroupe plusieurs sorties d’évacuation (sécheuse, salle de bain, hotte, ventilation générale) en une seule unité sur le toit, ce qui réduit le risque d’infiltration. Le débit net est calibré à l’entrée comme à la sortie pour éliminer la pression de refoulement, et un volet isolé limite le bruit. Couvert amovible vissé pour l’entretien.',
     metric: { v: '3 à 6', u: 'po', label: 'Diamètres de sorties acceptés', note: 'Ronds, ou rectangulaire 3 1/4 x 10 po' },

@@ -10,6 +10,7 @@ export const enSlugs = {
  "ventilateur-2422": "2422-low-profile-roof-vent",
  "faitiere-ventilee": "vented-ridge-cap",
  "chapeau-chinois": "rain-cap",
+ "cap-cheminee-couronne-architecturale": "architectural-crown-chimney-cap",
  "dome-480": "dome-480",
  "col-de-cygne": "gooseneck-vent",
  "louvre": "wall-louvre",
