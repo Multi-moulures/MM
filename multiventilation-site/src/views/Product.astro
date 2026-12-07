@@ -1,4 +1,9 @@
 ---
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { ogHash } from '../og/render';
+import { ogPoints } from '../og/points';
+import { ogDesc } from '../og/descriptions';
 import { realisations } from '../data/realisations';
 import sizes from '../data/imgsizes.json';
 import { ficheOf } from '../data/fiches';
@@ -45,8 +50,13 @@ const fiche = ficheOf(p.slug);
 const ficheLabel = fiche && (fr ? `Fiche technique ${p.name} (PDF, ${fiche.kb} Ko)` : `${p.name} spec sheet (PDF, French, ${fiche.kb} KB)`);
 const props = p.specs.map(([k, v]) => ({ '@type': 'PropertyValue', name: k, value: v }));
 const schema = [{ '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.desc, category: cat.name, image: `${site.url}/img/${p.slug}.webp`, url: site.url + productUrl(p.slug, lang), sku: p.slug, '@id': site.url + productUrl(p.slug, lang) + '#product', brand: { '@type': 'Brand', name: 'Multi-Ventilation' }, manufacturer: { '@id': site.url + '/#org' }, material: L.mat, countryOfOrigin: 'CA', additionalProperty: props }];
+// Image de partage : nouveau gabarit généré au build si une photo source existe dans public/img/og-src/
+const ogNew = existsSync(join(process.cwd(), 'public/img/og-src', `${p.slug}.png`));
+const og = ogNew
+  ? { src: `/og/${lang}/${p.slug}.jpg?v=${ogHash({ slug: p.slug, name: p.name, points: ogPoints(p, lang), lang })}`, alt: `${p.name} : ${ogPoints(p, lang).join(', ')}` }
+  : { src: `/img/og/${p.slug}.jpg`, alt: p.name };
 ---
-<Inner schema={schema} crumbs={crumbs} image={`/img/og/${p.slug}.jpg`} title={seoOverride[p.slug]?.[lang][0] ?? L.title} description={seoOverride[p.slug]?.[lang][1] ?? clip(L.desc)} kicker={cat.name} h1={p.name} lead={p.sub}>
+<Inner schema={schema} crumbs={crumbs} image={og.src} imageAlt={og.alt} ogDescription={ogDesc[p.slug]?.[lang]} title={seoOverride[p.slug]?.[lang][0] ?? L.title} description={seoOverride[p.slug]?.[lang][1] ?? clip(L.desc)} kicker={cat.name} h1={p.name} lead={p.sub}>
   <div class="grid g2 top">
     <img class="hero-img" src={`/img/${p.slug}.webp`} alt={`${p.name}, ${kw}`} width={iw} height={ih} />
     <div>
@@ -77,7 +87,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Product', name: p.
       <li><a href="/docs/catalogue-multi-ventilation.pdf" download>{L.docCat}</a></li>
       {!p.drawing && <li>{L.docTable}</li>}
       {p.tested && <li>{L.docLab}{fr ? ' : ' : ': '}<a href={quoteUrl}>{fr ? 'demander le rapport' : 'request the report'}</a></li>}
-      <li><a href={routes.warranty[lang]}>{L.docWar}</a></li>
+      <li><a href={routes.warranty[lang]}>{L.docWar}</a> (<a href="/docs/garantie-multi-ventilation.pdf" download>{fr ? 'PDF' : 'PDF, French'}</a>)</li>
     </ul></section>
   </div>
 

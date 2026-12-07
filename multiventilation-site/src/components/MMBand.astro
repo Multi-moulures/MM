@@ -5,7 +5,7 @@ const fr = langOf(Astro.url.pathname) === 'fr';
 const { tone = 'dark' } = Astro.props as { tone?: 'dark' | 'light' };
 ---
 <section class={'mmb ' + tone}><div class="wrap mmg">
-  <a href={site.parent} class="mml"><img src={tone === 'dark' ? '/img/logo-mm-inverse.png' : '/img/mm-logo-couleur.png'} alt="Multi-Moulures" width="1100" height="330" loading="lazy" /></a>
+  <a href={site.parent} class="mml"><img src={tone === 'dark' ? '/img/logo-mm-inverse.png' : '/img/mm-logo-couleur.png'} alt="Multi-Moulures" width="1100" height="307" loading="lazy" /></a>
   <div>
     <p class="caps">{fr ? 'Une division de Multi-Moulures' : 'A division of Multi-Moulures'}</p>
     <h2>{fr ? 'Fabriqué par le plieur des couvreurs du Québec depuis plus de 35 ans.' : 'Made by the sheet metal bender Quebec roofers have trusted for over 35 years.'}</h2>
