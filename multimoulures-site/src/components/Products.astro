@@ -17,7 +17,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: f
   <div class="grid g4 fam">
     {families.map((f) => (
       <a class="card famcard" href={routes.products[lang] + f.slug[lang] + '/'}>
-        <img src={`/img/profils/${f.imgs[0]}.png`} alt={`${f.name[lang]} : profil type`} loading="lazy" width="160" height="110" />
+        <img src={`/img/profils-3d/${f.imgs[0]}.webp`} alt={`${f.name[lang]} : profil type en 3D`} loading="lazy" width="900" height="640" />
         <h3>{f.name[lang]}</h3>
         <p>{f.imgs.length} {fr ? (f.imgs.length > 1 ? 'profils' : 'profil') : (f.imgs.length > 1 ? 'profiles' : 'profile')}</p>
       </a>
@@ -30,7 +30,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: f
   </div>
 </Inner>
 <style>
-  .famcard img{display:block;height:110px;width:160px;max-width:100%;object-fit:contain;margin:0 auto 12px}
+  .famcard img{display:block;width:100%;height:auto;aspect-ratio:45/32;margin:0 0 12px}
   .famcard h3{margin-bottom:4px}
   .more-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
 </style>

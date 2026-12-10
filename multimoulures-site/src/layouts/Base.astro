@@ -52,6 +52,7 @@ const web = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': site 
   <meta property="og:description" content={description} />
   <meta property="og:locale" content={lang === 'fr' ? 'fr_CA' : 'en_CA'} />
   <link rel="icon" href="/img/mm.png" />
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
   <!-- Google Analytics 4 avec Consent Mode v2 : tout est refusé par défaut, accordé seulement après « Accepter ». -->
   <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-DZNFR9DSX7"></script>
   <script is:inline>
@@ -68,7 +69,7 @@ const web = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': site 
   <header class={heroLogo ? "top home" : "top"}>
     <div class="wrap bar">
       {!heroLogo && <a class="brand" href={routes.home[lang]} aria-label="Multi-Moulures">
-        <img class="logo" src="/img/logo-mm.png" alt="Multi-Moulures, pliage de métal en feuille" width="797" height="243" />
+        <img class="logo" src="/img/logo-mm.png" alt="Multi-Moulures, pliage de métal en feuille" width="900" height="241" />
       </a>}
       <nav aria-label="Navigation">
         {nav.map((n) => <a href={routes[n.key][lang]} aria-current={path === routes[n.key][lang] ? 'page' : undefined}>{n[lang]}</a>)}

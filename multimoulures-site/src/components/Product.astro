@@ -23,7 +23,7 @@ const pdfs = familyPdfs(f.slug.fr, lang);
   <div class="profiles">
     {f.imgs.map((code) => (
       <figure>
-        <img src={`/img/profils/${code}.png`} alt={`${f.name[lang]}, profil ${label(code)}`} loading="lazy" />
+        <a href={`/img/profils-3d/${code}.webp`} target="_blank" rel="noopener"><img src={`/img/profils-3d/${code}.webp`} alt={`${f.name[lang]}, profil ${label(code)} : rendu 3D et dessin du profil`} loading="lazy" width="900" height="640" /></a>
         <figcaption>{label(code)}</figcaption>
       </figure>
     ))}
@@ -50,9 +50,9 @@ const pdfs = familyPdfs(f.slug.fr, lang);
   </div>
 </Inner>
 <style>
-  .profiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:16px;margin-top:20px}
-  figure{margin:0;border:1px solid var(--mm-rule);background:#fff;padding:12px;display:grid;gap:8px;justify-items:center}
-  figure img{height:110px;width:auto;max-width:100%;object-fit:contain}
+  .profiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:20px}
+  figure{margin:0;border:1px solid var(--mm-rule);background:#fff;padding:0 0 10px;display:grid;gap:8px;justify-items:center}
+  figure a{display:block;width:100%}figure img{display:block;width:100%;height:auto;aspect-ratio:45/32}
   figcaption{font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--mm-navy)}
   .rel{padding-left:20px;display:grid;gap:6px}
 </style>

@@ -8,16 +8,18 @@ const { lang, slug } = Astro.props as { lang: Lang; slug: string };
 const fr = lang === 'fr';
 const s = sheets.find((x) => x.slug === slug)!;
 const pdf = s.pdf ? pdfInfo(s.pdf) : null;
+const related = (s.related ?? []).map((r) => sheets.find((x) => x.slug === r)!).filter(Boolean);
 const schema = [{ '@context': 'https://schema.org', '@type': 'Product', name: s.name[lang], description: s.desc[lang], brand: { '@type': 'Brand', name: 'Multi-Moulures' }, manufacturer: { '@id': 'https://multimoulures.com/#org' }, image: `https://multimoulures.com/img/produits/${s.slug}.webp`,
   additionalProperty: s.specs[lang].map(([k, v]) => ({ '@type': 'PropertyValue', name: k, value: v })) }];
 ---
 <Inner lang={lang} alt={routes.sheets[fr ? 'en' : 'fr'] + s.slug + '/'} schema={schema}
   crumbs={[[fr ? 'Fiches techniques' : 'Spec sheets', routes.sheets[lang]]]}
   title={fitTitle(s.name[lang], ` : ${s.tag[lang].toLowerCase()}`)} description={clip(s.desc[lang])}
-  kicker={s.group === 'premium' ? (fr ? 'Pliage premium' : 'Premium product') : s.group === 'accessoires' ? (fr ? 'Produit distribué' : 'Distributed product') : (fr ? 'Pliage essentiels' : 'Essential profile')} h1={s.name[lang]} lead={s.tag[lang]}>
+  kicker={s.distributed ? (fr ? 'Produit distribué' : 'Distributed product') : s.group === 'premium' ? (fr ? 'Pliage premium' : 'Premium product') : s.group === 'drainage' ? (fr ? 'Drainage de toit plat' : 'Flat roof drainage') : s.group === 'events' ? (fr ? 'Évents de toit' : 'Roof vents') : s.group === 'accessoires' ? (fr ? 'Produit distribué' : 'Distributed product') : (fr ? 'Pliage essentiels' : 'Essential profile')} h1={s.name[lang]} lead={s.tag[lang]}>
   <div class="grid g2">
     <div>
       <img class="hero-img" src={`/img/produits/${s.slug}.webp`} alt={s.name[lang]} />
+      {s.gallery && <div class="gal">{s.gallery.map((g) => <img src={`/img/produits/${g}.webp`} alt={s.name[lang]} loading="lazy" />)}</div>}
       <p style="margin-top:24px">{s.desc[lang]}</p>
       {s.use && <p><strong>{fr ? 'Applications : ' : 'Applications: '}</strong>{s.use[lang]}</p>}
     </div>
@@ -42,6 +44,20 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Product', name: s.
       <p class="btns"><a class="btn" href={'tel:' + company.phone}>{fr ? 'Appeler un conseiller' : 'Call an advisor'}</a><a class="btn ghost" href={routes.order[lang]}>{fr ? 'Demander un prix' : 'Get a quote'}</a></p>
     </div>
   </div>
+  {s.extra && s.extra.map((e) => (
+    <section class="extra">
+      <h2>{e.title[lang]}</h2>
+      <p>{e.text[lang]}</p>
+      {e.images.length > 0 && <div class={'ximgs n' + e.images.length}>{e.images.map((im) => <img src={im.src} alt={im.alt[lang]} loading="lazy" />)}</div>}
+      {e.pdf && <div class="dl"><a class="dlbtn" href={e.pdf.url} download><span>{e.pdf.label[lang]}</span><small>PDF, {fr ? 'bilingue' : 'bilingual'}</small></a></div>}
+    </section>
+  ))}
+  {related.length > 0 && (
+    <section class="extra">
+      <h2>{fr ? 'Produits associés' : 'Related products'}</h2>
+      <div class="grid g4">{related.map((r) => <a class="card rel" href={routes.sheets[lang] + r.slug + '/'}><img src={`/img/produits/${r.slug}.webp`} alt={r.name[lang]} loading="lazy" /><h3>{r.name[lang]}</h3><p>{r.tag[lang]}</p></a>)}</div>
+    </section>
+  )}
   {s.drawing && (
     <section class="drawing">
       <h2>{fr ? 'Les mesures dont nous avons besoin' : 'The measurements we need'}</h2>
@@ -55,7 +71,12 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Product', name: s.
   )}
 </Inner>
 <style>
-  .hero-img{width:100%;max-height:380px;object-fit:contain;background:var(--mm-mist)}
+  .hero-img{width:100%;max-height:380px;object-fit:contain;background:var(--mm-mist);padding:20px;box-sizing:border-box}
+  .gal{display:flex;gap:12px;margin-top:12px}.gal img{width:120px;height:100px;object-fit:contain;background:var(--mm-mist)}
+  .extra{margin-top:56px;border-top:1px solid var(--mm-rule);padding-top:40px}
+  .ximgs{display:grid;gap:16px;margin:20px 0;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.ximgs.n1{grid-template-columns:minmax(0,760px)}.ximgs.n1 img{max-height:none;background:#fff;border:1px solid var(--mm-rule)}
+  .ximgs img{width:100%;height:auto;max-height:520px;object-fit:contain;background:var(--mm-mist)}
+  .rel img{height:130px;width:100%;object-fit:contain;background:var(--mm-mist);margin-bottom:10px}
   .tables{display:grid;gap:24px;align-content:start}
   .tables table{font-variant-numeric:tabular-nums}
   .drawing{margin-top:56px;border-top:1px solid var(--mm-rule);padding-top:40px}

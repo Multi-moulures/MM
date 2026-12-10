@@ -5,7 +5,7 @@ import { sheets } from '../data/catalogue';
 import CatalogueDownload from './CatalogueDownload.astro';
 const { lang } = Astro.props as { lang: Lang };
 const fr = lang === 'fr';
-const groups = [['premium', fr ? 'Pliage premium' : 'Premium products'], ['essentiels', fr ? 'Pliage essentiels' : 'Essential profiles'], ['accessoires', fr ? 'Produits distribués' : 'Distributed products']] as const;
+const groups = [['premium', fr ? 'Pliage premium' : 'Premium products'], ['essentiels', fr ? 'Pliage essentiels' : 'Essential profiles'], ['drainage', fr ? 'Drainage de toit plat' : 'Flat roof drainage'], ['events', fr ? 'Évents de toit' : 'Roof vents'], ['accessoires', fr ? 'Produits distribués' : 'Distributed products']] as const;
 ---
 <Inner lang={lang} alt={routes.sheets[fr ? 'en' : 'fr']}
   title={fr ? `Fiches techniques : larmier, barres, noue | Multi-Moulures` : `Spec sheets: drip flashing, bars, valley | Multi-Moulures`}
